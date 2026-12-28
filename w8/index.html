@@ -1923,6 +1923,87 @@
       redrawAlignedGlyphs();
     }
 
+    // ==================== STEP 3：火漆印章與封蠟儀式 ====================
+    function setWaxColor(color, btn) {
+      state.waxColor = color;
+      const visual = document.getElementById('waxStampVisual');
+      if (visual) visual.style.backgroundColor = color;
+      document.querySelectorAll('.wax-btn').forEach(b => {
+        b.classList.remove('ring-2', 'ring-offset-2', 'ring-[#2C2621]');
+      });
+      if (btn) btn.classList.add('ring-2', 'ring-offset-2', 'ring-[#2C2621]');
+    }
+
+    function setEmblem(emblem, btn) {
+      state.emblem = emblem;
+      const emblemEl = document.getElementById('waxStampEmblem');
+      if (emblemEl) emblemEl.textContent = emblem;
+      document.querySelectorAll('.emblem-btn').forEach(b => {
+        b.className = 'emblem-btn w-8 h-8 rounded-full border border-[#2C2621]/15 text-sm';
+      });
+      if (btn) btn.className = 'emblem-btn w-8 h-8 rounded-full border border-[#A83B32] bg-[#A83B32]/10 text-sm';
+    }
+
+    function triggerSealCeremony() {
+      const stamp = document.getElementById('waxStampVisual');
+      const emblemEl = document.getElementById('waxStampEmblem');
+      if (!stamp) return;
+
+      stamp.style.backgroundColor = state.waxColor || '#A83B32';
+      if (emblemEl) emblemEl.textContent = state.emblem || '❤️';
+
+      stamp.classList.remove('hidden', 'wax-seal-animated');
+      void stamp.offsetWidth; // 重新觸發動畫
+      stamp.classList.add('wax-seal-animated');
+
+      playStampSound();
+
+      document.getElementById('sealBtnWrap').classList.add('hidden');
+      document.getElementById('sendActionsPanel').classList.remove('hidden');
+
+      const banner = document.getElementById('sealedCapsuleBanner');
+      if (state.sendMode === 'future' && state.unlockAt) {
+        banner.textContent = `⏳ 這封時光膠囊將於 ${formatDisplayDateTime(state.unlockAt)} 自動解鎖顯現`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      showToast('已蓋上專屬火漆印章，信件封存完成 ✨');
+    }
+
+    function buildCurrentLetterObject() {
+      const rec = document.getElementById('inputRecipient').value.trim() || '親愛的你';
+      const snd = document.getElementById('inputSender').value.trim() || '遠方想念你的人';
+      const textContent = document.getElementById('letterContent').value.trim();
+      const imageData = state.hasDrawn ? canvas.toDataURL('image/png') : null;
+      const isCapsule = state.sendMode === 'future' && Boolean(state.unlockAt);
+
+      return {
+        id: 'mail-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        envColor: state.envColor,
+        flapColor: state.flapColor,
+        liner: state.liner,
+        stampIcon: state.stampIcon,
+        stampText: document.getElementById('inputStampText').value.trim() || '1221',
+        route: document.getElementById('inputRoute').value.trim() || '高雄 → 台北',
+        distance: document.getElementById('inputDistance').value.trim() || '思念專遞',
+        date: shortDate,
+        recipient: rec,
+        sender: snd,
+        paper: state.paper,
+        fontClass: state.fontClass,
+        inkColor: state.inkColor,
+        waxColor: state.waxColor,
+        emblem: state.emblem,
+        content: textContent,
+        imageData,
+        attachment: state.attachment,
+        isTimeCapsule: isCapsule,
+        unlockAt: isCapsule ? state.unlockAt : null,
+      };
+    }
+
     // ==================== Web Crypto API (AES-GCM) 端對端加密 ====================
     function toggleEncryptionFields() {
       const checked = document.getElementById('enableEncryption').checked;

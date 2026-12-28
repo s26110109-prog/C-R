@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+  </head>
+  <body>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>遠距離溫度郵局 · 虛擬手寫信封 | Warmth Mail Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Traditional Chinese Calligraphy & Handwritten Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Long+Cang&family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F6F1E7',
+            cream: '#FFFDF8',
+            wax: '#A83B32',
+            ink: '#2C2621',
+            sage: '#6E7F71',
+            kraft: '#D9C09A',
+            blush: '#EED6D3',
+            midnight: '#2A3446',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            wenkai: ['"LXGW WenKai TC"', 'cursive', 'serif'],
+            hand: ['"Long Cang"', '"LXGW WenKai TC"', 'cursive'],
+            brush: ['"Ma Shan Zheng"', '"LXGW WenKai TC"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F1E7;
+      color: #2C2621;
+      font-family: "Noto Serif TC", serif;
+      background-image:
+        radial-gradient(rgba(44, 38, 33, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(168, 59, 50, 0.025) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      min-height: 100vh;
+    }
+
+    /* ===== 信紙樣式 ===== */
+    .paper-blank {
+      background-color: #FFFDF8;
+      box-shadow: 0 12px 32px rgba(44, 38, 33, 0.08), inset 0 0 60px rgba(215, 198, 170, 0.16);
+    }
+    .paper-lined {
+      background-color: #FFFDF8;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 39px,
+        rgba(139, 115, 85, 0.18) 40px
+      );
+      background-position: 0 18px;
+      box-shadow: 0 12px 32px rgba(44, 38, 33, 0.08), inset 0 0 60px rgba(215, 198, 170, 0.18);
+    }
+    .paper-grid {
+      background-color: #FAF9F4;
+      background-image:
+        linear-gradient(rgba(110, 127, 113, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110, 127, 113, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      box-shadow: 0 12px 32px rgba(44, 38, 33, 0.07), inset 0 0 50px rgba(110, 127, 113, 0.08);
+    }
+    .paper-frame {
+      background-color: #FDF9F2;
+      box-shadow: 0 12px 32px rgba(44, 38, 33, 0.08), inset 0 0 0 10px #FDF9F2, inset 0 0 0 11px rgba(168, 59, 50, 0.25);
+    }
+
+    /* ===== 信封內襯花紋 (Inner Liner Patterns) ===== */
+    .liner-solid { background-color: #E7DDCF; }
+    .liner-stripes {
+      background-color: #F4EDE2;
+      background-image: repeating-linear-gradient(-45deg, rgba(168, 59, 50, 0.18) 0 8px, transparent 8px 18px);
+    }
+    .liner-stars {
+      background-color: #2B3445;
+      background-image:
+        radial-gradient(#F3D58D 1.2px, transparent 1.2px),
+        radial-gradient(rgba(255,255,255,0.65) 1px, transparent 1px);
+      background-size: 32px 32px, 20px 20px;
+      background-position: 0 0, 12px 14px;
+    }
+    .liner-botanical {
+      background-color: #DDE5DD;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(110, 127, 113, 0.28) 4px, transparent 5px),
+        radial-gradient(circle at 75% 65%, rgba(110, 127, 113, 0.22) 6px, transparent 7px),
+        radial-gradient(circle at 50% 40%, rgba(168, 59, 50, 0.14) 3px, transparent 4px);
+      background-size: 46px 46px;
+    }
+    .liner-gingham {
+      background-color: #FAF4EC;
+      background-image:
+        linear-gradient(90deg, rgba(168, 59, 50, 0.12) 50%, transparent 50%),
+        linear-gradient(rgba(168, 59, 50, 0.12) 50%, transparent 50%);
+      background-size: 20px 20px;
+    }
+
+    /* ===== 航空信條紋邊框 ===== */
+    .airmail-border {
+      background-image: repeating-linear-gradient(-45deg, #A83B32 0 10px, transparent 10px 18px, #355070 18px 28px, transparent 28px 36px);
+      padding: 4px;
+    }
+
+    /* ===== 手寫文字區域 ===== */
+    .letter-textarea {
+      line-height: 40px;
+      background: transparent;
+      resize: none;
+      outline: none;
+    }
+
+    /* ===== 封蠟蓋章動畫 ===== */
+    @keyframes stampDrop {
+      0% { transform: translate(-50%, -50%) scale(2.6) rotate(-20deg); opacity: 0; }
+      55% { transform: translate(-50%, -50%) scale(0.9) rotate(4deg); opacity: 1; }
+      78% { transform: translate(-50%, -50%) scale(1.05) rotate(-2deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .wax-seal-animated {
+      animation: stampDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes waxCrack {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      40% { transform: translate(-50%, -50%) scale(1.18) rotate(-6deg); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(0.5) rotate(12deg); opacity: 0; }
+    }
+    .wax-seal-cracking {
+      animation: waxCrack 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* ===== 拆信 3D 信封翻蓋 ===== */
+    .envelope-stage { perspective: 1400px; }
+    .envelope-flap-3d {
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+    }
+    .envelope-is-open .envelope-flap-3d {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+    .letter-slide-card {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.5s ease 0.3s;
+    }
+    .envelope-is-open .letter-slide-card {
+      transform: translateY(-56%);
+      opacity: 1;
+    }
+
+    /* ===== 拍立得質感 ===== */
+    .polaroid-card {
+      background: #FFFEFC;
+      padding: 10px 10px 28px 10px;
+      box-shadow: 0 8px 24px rgba(44, 38, 33, 0.14);
+      transform: rotate(-2deg);
+    }
+
+    /* ===== 畫布觸控防滾動 ===== */
+    #drawCanvas { touch-action: none; cursor: crosshair; }
+
+    /* ===== 柔和淡入 ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.45s ease-out forwards; }
+
+    /* ===== 時光膠囊解鎖發光動畫 ===== */
+    @keyframes capsuleUnlockGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(196, 148, 58, 0.35), 0 10px 25px rgba(44, 38, 33, 0.12); }
+      50% { box-shadow: 0 0 0 10px rgba(196, 148, 58, 0), 0 12px 32px rgba(196, 148, 58, 0.45); }
+    }
+    .capsule-unlocked-glow {
+      animation: capsuleUnlockGlow 2s ease-in-out infinite;
+    }
+
+    /* ===== 信件傳送飛出特效 ===== */
+    @keyframes envelopeFlyOut {
+      0% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+      35% { transform: scale(0.92) translateY(16px) rotate(-4deg); opacity: 1; }
+      100% { transform: scale(0.25) translateY(-420px) translateX(180px) rotate(22deg); opacity: 0; }
+    }
+    .envelope-flying {
+      animation: envelopeFlyOut 0.95s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+    }
+
+    @keyframes trailFloat {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(-50%, -180px) scale(1.4); opacity: 0; }
+    }
+    .flying-overlay-text {
+      animation: trailFloat 1.1s ease-out forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#A83B32]/20 selection:text-[#2C2621]">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#F6F1E7]/85 border-b border-[#2C2621]/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchAppView('studio')">
+        <span class="w-9 h-9 rounded-full bg-[#A83B32] text-[#FFFDF8] flex items-center justify-center text-sm shadow-sm shrink-0">✉</span>
+        <div class="leading-tight">
+          <h1 class="text-base sm:text-lg font-bold tracking-wider text-[#2C2621]">遠距離溫度郵局</h1>
+          <p class="text-[10px] tracking-[0.18em] text-[#6E7F71] hidden sm:block">WARMTH MAIL STUDIO</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- 環境音與背景音樂選單 -->
+        <div class="flex items-center gap-1 bg-[#FFFDF8]/75 border border-[#2C2621]/15 rounded-full px-2 py-1">
+          <button id="bgmToggleBtn" type="button" onclick="togglePlayPauseBgm()" title="播放 / 暫停音樂" class="w-6 h-6 rounded-full hover:bg-[#2C2621]/10 flex items-center justify-center text-xs transition-colors">
+            <span id="ambientIcon">🔇</span>
+          </button>
+          <select id="bgmSelect" onchange="changeBgmMode(this.value)" title="選擇背景音樂或環境音" class="bg-transparent text-xs text-[#2C2621]/85 font-medium outline-none cursor-pointer pr-1">
+            <option value="off">靜音</option>
+            <option value="piano">🎹 溫柔鋼琴</option>
+            <option value="musicbox">🎶 復古八音盒</option>
+            <option value="rain">🌧️ 微雨白噪音</option>
+            <option value="custom">📂 自訂音樂…</option>
+          </select>
+          <input id="customBgmInput" type="file" accept="audio/*" class="hidden" onchange="handleCustomBgmUpload(event)" />
+        </div>
+
+        <!-- 主頁籤切換 -->
+        <nav class="flex items-center gap-1 bg-[#EAE1D2]/90 p-1 rounded-full border border-[#2C2621]/10">
+          <button id="nav-studio" onclick="switchAppView('studio')" class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#2C2621] text-[#FFFDF8] shadow-sm">
+            寄信 studio
+          </button>
+          <button id="nav-mailbox" onclick="switchAppView('mailbox')" class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#2C2621]/75 hover:text-[#2C2621]">
+            信箱收藏 (<span id="mailboxCount">3</span>)
+          </button>
+          <button id="nav-unlock" onclick="switchAppView('unlock')" class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#2C2621]/75 hover:text-[#2C2621]">
+            🔐 密語開信
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24">
+
+    <!-- ==================== 視圖 A：寄信 Studio (三步驟儀式) ==================== -->
+    <section id="view-studio" class="animate-fade-up">
+
+      <!-- 步驟進度條 -->
+      <div class="max-w-2xl mx-auto mb-8">
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 items-center text-center">
+          <button onclick="goToStep(1)" class="step-nav flex flex-col items-center gap-1.5 group">
+            <span id="step-dot-1" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-[#A83B32] text-[#FFFDF8] shadow-sm transition-all">1</span>
+            <span id="step-text-1" class="text-xs font-semibold text-[#2C2621]">設計信封</span>
+          </button>
+          <button onclick="goToStep(2)" class="step-nav flex flex-col items-center gap-1.5 group">
+            <span id="step-dot-2" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-[#E5DCCB] text-[#2C2621]/60 transition-all">2</span>
+            <span id="step-text-2" class="text-xs font-medium text-[#6E7F71]">親筆寫信</span>
+          </button>
+          <button onclick="goToStep(3)" class="step-nav flex flex-col items-center gap-1.5 group">
+            <span id="step-dot-3" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-[#E5DCCB] text-[#2C2621]/60 transition-all">3</span>
+            <span id="step-text-3" class="text-xs font-medium text-[#6E7F71]">封蠟寄出</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== STEP 1：設計你的虛擬信封 ===== -->
+      <div id="step-1" class="animate-fade-up">
+        <div class="text-center mb-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2C2621] tracking-wide">挑選一個承載思念的信封</h2>
+          <p class="font-wenkai text-base text-[#6E7F71] mt-1">從紙張顏色、內襯花紋到郵票與郵戳，每一處細節都代表你。</p>
+          <!-- 寄件模式切換：寄給他人 / 寄給未來的自己 -->
+          <div class="mt-4 inline-flex bg-[#EAE1D2]/90 p-1 rounded-full border border-[#2C2621]/10">
+            <button id="sendModeOther" type="button" onclick="setSendMode('other')" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#2C2621] text-[#FFFDF8] shadow-sm">
+              ✉️ 寄給他人
+            </button>
+            <button id="sendModeFuture" type="button" onclick="setSendMode('future')" class="px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#2C2621]/75 hover:text-[#2C2621]">
+              ⏳ 寄給未來的自己
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 左側：即時信封預覽 -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-medium text-[#6E7F71]">即時信封預覽</span>
+              <button onclick="togglePreviewFlap()" class="text-xs px-3 py-1 rounded-full bg-[#EAE1D2] hover:bg-[#DFD4C1] text-[#2C2621] transition-colors">
+                <span id="previewFlapBtnText">掀開預覽內襯</span>
+              </button>
+            </div>
+
+            <div id="designerEnvelopeWrap" class="envelope-stage">
+              <div id="designerEnvelope" class="relative w-full aspect-[16/10] rounded-2xl shadow-xl border border-[#2C2621]/10 overflow-hidden transition-all duration-300" style="background-color: #D9C09A;">
+                <!-- 內襯背景（掀開上蓋時露出） -->
+                <div id="designerLiner" class="absolute inset-x-3 top-0 h-3/5 liner-stripes transition-all duration-300" style="clip-path: polygon(0 0, 100% 0, 50% 96%);"></div>
+
+                <!-- 航空信邊框裝飾 (可選視覺) -->
+                <div id="designerAirmail" class="absolute inset-0 pointer-events-none opacity-80" style="border: 6px solid transparent; border-image: repeating-linear-gradient(-45deg, #A83B32 0 10px, transparent 10px 18px, #355070 18px 28px, transparent 28px 36px) 6;"></div>
+
+                <!-- 信封上蓋 (3D 翻轉) -->
+                <div id="designerFlap" class="envelope-flap-3d absolute inset-x-0 top-0 h-[56%] z-20 transition-all duration-300 shadow-sm" style="background-color: #CBB086; clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+                <!-- 郵票與郵戳區 (右上角) -->
+                <div class="absolute top-5 right-5 sm:top-6 sm:right-6 z-10 flex items-start gap-2 pointer-events-none">
+                  <!-- 郵戳 -->
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-dashed border-[#2C2621]/45 flex flex-col items-center justify-center text-[#2C2621]/70 -rotate-12 mt-2">
+                    <span id="prevPostmarkRoute" class="text-[9px] sm:text-[10px] font-bold tracking-wider text-center px-1 leading-tight">高雄 → 台北</span>
+                    <span class="w-8 h-px bg-[#2C2621]/30 my-0.5"></span>
+                    <span id="prevPostmarkDate" class="text-[8px] sm:text-[9px]">2026.12.21</span>
+                  </div>
+                  <!-- 郵票 -->
+                  <div class="w-14 h-16 sm:w-16 sm:h-20 bg-[#FFFDF8] p-1 rounded shadow-md border-2 border-dashed border-[#2C2621]/20 flex flex-col items-center justify-between">
+                    <div id="prevStampIcon" class="w-full flex-1 bg-[#F2EBE0] rounded-sm flex items-center justify-center text-2xl sm:text-3xl">
+                      🗼
+                    </div>
+                    <span id="prevStampText" class="text-[8px] sm:text-[9px] font-bold text-[#A83B32] tracking-widest mt-0.5">1221</span>
+                  </div>
+                </div>
+
+                <!-- 距離標籤 (左上角) -->
+                <div class="absolute top-5 left-5 sm:top-6 sm:left-6 z-10 pointer-events-none">
+                  <span id="prevDistanceLabel" class="inline-block px-2.5 py-1 rounded border border-[#A83B32]/50 bg-[#FFFDF8]/75 text-[#A83B32] text-[10px] sm:text-xs font-bold tracking-wider">
+                    思念專遞 · 跨越 300 公里
+                  </span>
+                </div>
+
+                <!-- 收件人與寄件人資訊 (左下/中下) -->
+                <div class="absolute bottom-5 left-6 right-6 z-10 pointer-events-none">
+                  <div class="bg-[#FFFDF8]/75 backdrop-blur-[2px] rounded-xl px-4 py-2.5 inline-block border border-[#2C2621]/10 shadow-sm">
+                    <p class="font-wenkai text-lg sm:text-xl text-[#2C2621] leading-snug">
+                      致：<span id="prevRecipient">親愛的你</span>
+                    </p>
+                    <p class="text-[11px] sm:text-xs text-[#6E7F71] mt-0.5">
+                      寄件人：<span id="prevSender">遠方想念你的人</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：信封客製化控制面板 -->
+          <div class="lg:col-span-5 bg-[#FFFDF8]/90 border border-[#2C2621]/10 rounded-2xl p-5 shadow-sm space-y-5">
+            <!-- 時光膠囊解鎖時間設定（僅 future 模式顯示） -->
+            <div id="timeCapsuleConfig" class="hidden bg-[#F7F1E3] border border-[#C4943A]/40 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-[#8A621B] flex items-center gap-1.5">
+                  <span>⏳</span> 設定解鎖時間
+                </label>
+                <span id="capsulePresetHint" class="text-[10px] text-[#8A621B]/80">時間到將自動顯現</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setCapsulePreset('1y', this)" class="capsule-preset-btn px-2.5 py-1.5 rounded-lg text-xs border border-[#C4943A] bg-[#C4943A] text-[#FFFDF8] font-medium transition-all">+1 年後</button>
+                <button type="button" onclick="setCapsulePreset('3y', this)" class="capsule-preset-btn px-2.5 py-1.5 rounded-lg text-xs border border-[#C4943A]/40 bg-[#FFFDF8] text-[#2C2621] hover:border-[#C4943A] transition-all">+3 年後</button>
+                <button type="button" onclick="setCapsulePreset('5y', this)" class="capsule-preset-btn px-2.5 py-1.5 rounded-lg text-xs border border-[#C4943A]/40 bg-[#FFFDF8] text-[#2C2621] hover:border-[#C4943A] transition-all">+5 年後</button>
+                <button type="button" onclick="setCapsulePreset('10y', this)" class="capsule-preset-btn px-2.5 py-1.5 rounded-lg text-xs border border-[#C4943A]/40 bg-[#FFFDF8] text-[#2C2621] hover:border-[#C4943A] transition-all">+10 年後</button>
+                <button type="button" onclick="setCapsulePreset('10s', this)" class="capsule-preset-btn px-2.5 py-1.5 rounded-lg text-xs border border-dashed border-[#A83B32]/60 bg-[#A83B32]/10 text-[#A83B32] font-medium hover:bg-[#A83B32]/20 transition-all">+10 秒後（立即測試）</button>
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#6E7F71] mb-1">或自訂解鎖日期與時間</label>
+                <input id="inputUnlockDateTime" type="datetime-local" onchange="onCustomUnlockChange()" class="w-full px-3 py-1.5 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#C4943A] outline-none" />
+              </div>
+            </div>
+
+            <!-- 顏色與材質 -->
+            <div>
+              <label class="block text-xs font-semibold text-[#6E7F71] mb-2">信封紙色</label>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="setEnvColor('kraft', '#D9C09A', '#CBB086', '#2C2621')" class="env-color-btn px-3 py-1.5 rounded-full text-xs border-2 border-[#A83B32] bg-[#D9C09A] text-[#2C2621] font-medium">牛皮紙</button>
+                <button onclick="setEnvColor('cream', '#F3ECE0', '#E6DCCB', '#2C2621')" class="env-color-btn px-3 py-1.5 rounded-full text-xs border border-[#2C2621]/20 bg-[#F3ECE0] text-[#2C2621]">奶油亞麻</button>
+                <button onclick="setEnvColor('blush', '#EED6D3', '#E2C3BF', '#2C2621')" class="env-color-btn px-3 py-1.5 rounded-full text-xs border border-[#2C2621]/20 bg-[#EED6D3] text-[#2C2621]">煙燻粉</button>
+                <button onclick="setEnvColor('sage', '#CBD5CB', '#BAC7BA', '#2C2621')" class="env-color-btn px-3 py-1.5 rounded-full text-xs border border-[#2C2621]/20 bg-[#CBD5CB] text-[#2C2621]">鼠尾草綠</button>
+                <button onclick="setEnvColor('midnight', '#323E54', '#273144', '#FFFDF8')" class="env-color-btn px-3 py-1.5 rounded-full text-xs border border-[#2C2621]/20 bg-[#323E54] text-[#FFFDF8]">深夜藍</button>
+              </div>
+            </div>
+
+            <!-- 內襯花紋 -->
+            <div>
+              <label class="block text-xs font-semibold text-[#6E7F71] mb-2">信封內襯花紋 <span class="font-normal text-[10px]">（拆信時驚喜露出）</span></label>
+              <div class="grid grid-cols-5 gap-2">
+                <button onclick="setLiner('liner-solid', this)" title="純色" class="liner-btn h-9 rounded-lg border-2 border-[#2C2621]/15 liner-solid"></button>
+                <button onclick="setLiner('liner-stripes', this)" title="復古條紋" class="liner-btn h-9 rounded-lg border-2 border-[#A83B32] liner-stripes"></button>
+                <button onclick="setLiner('liner-stars', this)" title="細碎星光" class="liner-btn h-9 rounded-lg border-2 border-[#2C2621]/15 liner-stars"></button>
+                <button onclick="setLiner('liner-botanical', this)" title="植物印花" class="liner-btn h-9 rounded-lg border-2 border-[#2C2621]/15 liner-botanical"></button>
+                <button onclick="setLiner('liner-gingham', this)" title="格子格紋" class="liner-btn h-9 rounded-lg border-2 border-[#2C2621]/15 liner-gingham"></button>
+              </div>
+            </div>
+
+            <!-- 郵票樣式與短字 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#6E7F71] mb-1.5">郵票圖案</label>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button onclick="setStamp('🗼', this)" title="遠方燈塔" class="stamp-btn w-9 h-9 rounded-lg border border-[#A83B32] bg-[#A83B32]/10 text-lg">🗼</button>
+                  <button onclick="setStamp('🌙', this)" title="月亮與星" class="stamp-btn w-9 h-9 rounded-lg border border-[#2C2621]/15 hover:border-[#A83B32] text-lg">🌙</button>
+                  <button onclick="setStamp('🕊️', this)" title="思念信鴿" class="stamp-btn w-9 h-9 rounded-lg border border-[#2C2621]/15 hover:border-[#A83B32] text-lg">🕊️</button>
+                  <button onclick="setStamp('🌸', this)" title="櫻花季" class="stamp-btn w-9 h-9 rounded-lg border border-[#2C2621]/15 hover:border-[#A83B32] text-lg">🌸</button>
+                  <button onclick="setStamp('⛰️', this)" title="山海之間" class="stamp-btn w-9 h-9 rounded-lg border border-[#2C2621]/15 hover:border-[#A83B32] text-lg">⛰️</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#6E7F71] mb-1.5">郵票印字</label>
+                <input id="inputStampText" type="text" maxlength="6" value="1221" oninput="syncEnvelopePreview()" class="w-full px-3 py-1.5 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#A83B32] outline-none" />
+              </div>
+            </div>
+
+            <!-- 收件人 / 寄件人 -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#6E7F71] mb-1">收件人</label>
+                <input id="inputRecipient" type="text" placeholder="親愛的你" oninput="syncEnvelopePreview()" class="w-full px-3 py-2 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#A83B32] outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#6E7F71] mb-1">寄件人</label>
+                <input id="inputSender" type="text" placeholder="想念你的人" oninput="syncEnvelopePreview()" class="w-full px-3 py-2 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#A83B32] outline-none" />
+              </div>
+            </div>
+
+            <!-- 郵戳城市與距離標籤 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#6E7F71] mb-1">郵戳路線</label>
+                <input id="inputRoute" type="text" value="高雄 → 台北" oninput="syncEnvelopePreview()" class="w-full px-3 py-2 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#A83B32] outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#6E7F71] mb-1">距離專遞標籤</label>
+                <input id="inputDistance" type="text" value="思念專遞 · 跨越 300 公里" oninput="syncEnvelopePreview()" class="w-full px-3 py-2 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#A83B32] outline-none" />
+              </div>
+            </div>
+
+            <!-- 國際與兩岸航線快選 -->
+            <div>
+              <label class="block text-xs font-semibold text-[#6E7F71] mb-1.5">✈️ 國際與兩岸航線快選</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="setQuickRoute('台灣 → 上海', '跨海航空 · 跨越 800 公里', 'TW-CN')" class="px-2.5 py-1 rounded-full text-[11px] border border-[#2C2621]/15 bg-[#F6F1E7] hover:border-[#A83B32] text-[#2C2621] transition-colors">台灣 → 大陸</button>
+                <button type="button" onclick="setQuickRoute('台灣 → 東京', '國際航空 · 跨越 2,100 公里', 'JP-AIR')" class="px-2.5 py-1 rounded-full text-[11px] border border-[#2C2621]/15 bg-[#F6F1E7] hover:border-[#A83B32] text-[#2C2621] transition-colors">台灣 → 日本</button>
+                <button type="button" onclick="setQuickRoute('台灣 → 美國', '越洋航空 · 跨越 11,000 公里', 'US-AIR')" class="px-2.5 py-1 rounded-full text-[11px] border border-[#2C2621]/15 bg-[#F6F1E7] hover:border-[#A83B32] text-[#2C2621] transition-colors">台灣 → 歐美</button>
+                <button type="button" onclick="setQuickRoute('台灣 → 新加坡', '南洋航空 · 跨越 3,200 公里', 'SG-AIR')" class="px-2.5 py-1 rounded-full text-[11px] border border-[#2C2621]/15 bg-[#F6F1E7] hover:border-[#A83B32] text-[#2C2621] transition-colors">台灣 → 東南亞</button>
+              </div>
+            </div>
+
+            <button onclick="goToStep(2)" class="w-full py-3 rounded-full bg-[#A83B32] hover:bg-[#8E3028] text-[#FFFDF8] text-sm font-semibold shadow-md transition-all">
+              信封設計完成，開始寫信 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== STEP 2：親筆書寫信件 ===== -->
+      <div id="step-2" class="hidden animate-fade-up">
+        <div class="bg-[#FFFDF8]/90 border border-[#2C2621]/10 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- 書寫模式切換 -->
+            <div class="inline-flex bg-[#EFE8DA] p-1 rounded-xl border border-[#2C2621]/10 self-start flex-wrap">
+              <button id="mode-both" onclick="setInputMode('both')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#FFFDF8] text-[#2C2621] shadow-sm transition-all">
+                ✨ 手寫＋打字並用
+              </button>
+              <button id="mode-draw" onclick="setInputMode('draw')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#2C2621]/65 hover:text-[#2C2621] transition-all">
+                ✍️ 僅手寫
+              </button>
+              <button id="mode-type" onclick="setInputMode('type')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#2C2621]/65 hover:text-[#2C2621] transition-all">
+                僅打字
+              </button>
+            </div>
+
+            <!-- 信紙選擇 -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs text-[#6E7F71] mr-1">信紙</span>
+              <button onclick="setPaper('blank', this)" class="paper-btn px-2.5 py-1 rounded-full text-xs border border-[#2C2621]/20 bg-[#FFFDF8]">空白暖紙</button>
+              <button onclick="setPaper('lined', this)" class="paper-btn px-2.5 py-1 rounded-full text-xs border-2 border-[#A83B32] bg-[#FFFDF8] font-medium">橫線筆記</button>
+              <button onclick="setPaper('grid', this)" class="paper-btn px-2.5 py-1 rounded-full text-xs border border-[#2C2621]/20 bg-[#FAF9F4]">復古方格</button>
+              <button onclick="setPaper('frame', this)" class="paper-btn px-2.5 py-1 rounded-full text-xs border border-[#2C2621]/20 bg-[#FDF9F2]">淡雅邊框</button>
+            </div>
+          </div>
+
+          <!-- 打字工具列 -->
+          <div id="type-tools" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2C2621]/8">
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="fontSelect" onchange="changeFont(this.value)" class="text-xs bg-[#F3EDE1] border border-[#2C2621]/15 rounded-lg px-2.5 py-1.5 outline-none">
+                <option value="font-wenkai">霞鶩文楷（溫潤）</option>
+                <option value="font-hand">龍藏手寫（隨性）</option>
+                <option value="font-brush">馬善政（毛筆韻味）</option>
+                <option value="font-serif">思源宋體（典雅）</option>
+              </select>
+              <div class="flex items-center gap-1.5 ml-1">
+                <button onclick="setInkColor('#4A3628', this)" title="深棕" class="ink-btn w-5 h-5 rounded-full bg-[#4A3628] ring-2 ring-offset-1 ring-[#A83B32]"></button>
+                <button onclick="setInkColor('#2C2621', this)" title="炭黑" class="ink-btn w-5 h-5 rounded-full bg-[#2C2621]"></button>
+                <button onclick="setInkColor('#243B5C', this)" title="藏藍" class="ink-btn w-5 h-5 rounded-full bg-[#243B5C]"></button>
+                <button onclick="setInkColor('#8C2E2E', this)" title="酒紅" class="ink-btn w-5 h-5 rounded-full bg-[#8C2E2E]"></button>
+                <button onclick="setInkColor('#3A5440', this)" title="墨綠" class="ink-btn w-5 h-5 rounded-full bg-[#3A5440]"></button>
+              </div>
+            </div>
+
+            <button onclick="insertWarmPrompt()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#6E7F71]/15 text-[#49574B] hover:bg-[#6E7F71]/25 transition-colors">
+              ✨ 寫給遠方的人（靈感）
+            </button>
+          </div>
+
+          <!-- 繪圖工具列 -->
+          <div id="draw-tools" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2C2621]/8">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <button onclick="setPenColor('#2C2621', this)" title="炭黑墨水" class="pen-btn w-6 h-6 rounded-full bg-[#2C2621] ring-2 ring-offset-1 ring-[#A83B32]"></button>
+              <button onclick="setPenColor('#5C4033', this)" title="深棕墨水" class="pen-btn w-6 h-6 rounded-full bg-[#5C4033]"></button>
+              <button onclick="setPenColor('#243B5C', this)" title="藏藍墨水" class="pen-btn w-6 h-6 rounded-full bg-[#243B5C]"></button>
+              <button onclick="setPenColor('#8C2E2E', this)" title="酒紅墨水" class="pen-btn w-6 h-6 rounded-full bg-[#8C2E2E]"></button>
+              <button onclick="toggleEraser(this)" id="eraserBtn" class="px-2.5 py-1 rounded-lg text-xs border border-[#2C2621]/20 hover:bg-[#2C2621]/5">橡皮擦</button>
+              <div class="flex items-center gap-1.5 ml-1">
+                <span class="text-[11px] text-[#6E7F71]">筆鋒</span>
+                <input id="penSize" type="range" min="1.5" max="12" step="0.5" value="3.5" class="w-20 accent-[#A83B32]" />
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="undoStroke()" class="px-3 py-1 rounded-lg text-xs border border-[#2C2621]/20 hover:bg-[#2C2621]/5">上一步</button>
+              <button onclick="clearCanvas()" class="px-3 py-1 rounded-lg text-xs border border-[#A83B32]/30 text-[#A83B32] hover:bg-[#A83B32]/10">清空</button>
+            </div>
+          </div>
+
+          <!-- 逐字自動對齊開關 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#2C2621]/8">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="autoAlignToggle" type="checkbox" onchange="toggleAutoAlignMode()" class="w-4 h-4 accent-[#A83B32] rounded" />
+              <span class="text-xs font-semibold text-[#2C2621]">田字格逐字手寫（寫完自動對齊排入信紙）</span>
+            </label>
+            <div id="autoAlignControls" class="hidden flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="commitCurrentGlyph()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#A83B32] text-[#FFFDF8] hover:bg-[#8E3028] transition-colors">✓ 放入信紙</button>
+              <button type="button" onclick="insertGlyphSpace()" class="px-2.5 py-1 rounded-lg text-xs border border-[#2C2621]/20 hover:bg-[#2C2621]/5">␣ 空格</button>
+              <button type="button" onclick="insertGlyphNewline()" class="px-2.5 py-1 rounded-lg text-xs border border-[#2C2621]/20 hover:bg-[#2C2621]/5">↵ 換行</button>
+              <button type="button" onclick="backspaceGlyph()" class="px-2.5 py-1 rounded-lg text-xs border border-[#2C2621]/20 hover:bg-[#2C2621]/5">⌫ 退格</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 信紙書寫主區 -->
+        <div id="letterPaper" class="paper-lined rounded-2xl p-6 sm:p-10 md:p-12 border border-[#2C2621]/10 transition-all">
+          <div class="flex items-center justify-between mb-6 pb-3 border-b border-[#2C2621]/10">
+            <p class="font-wenkai text-lg sm:text-xl text-[#2C2621]">致：<span id="letterHeaderRecipient">親愛的你</span></p>
+            <span id="letterDateLabel" class="text-xs text-[#6E7F71]">2026.12.21</span>
+          </div>
+
+          <div id="typeArea">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-semibold text-[#6E7F71]">✨ 不分區混寫信紙（打字與手寫完全疊合在同一張紙上）</span>
+              <div class="inline-flex bg-[#EFE8DA] p-0.5 rounded-full border border-[#2C2621]/10">
+                <button id="layerTypeBtn" type="button" onclick="setActiveLayer('type')" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#2C2621] text-[#FFFDF8] transition-all">⌨️ 點擊打字</button>
+                <button id="layerDrawBtn" type="button" onclick="setActiveLayer('draw')" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all">✍️ 直接手寫</button>
+              </div>
+            </div>
+            <!-- 單一不分區疊合容器：打字在底層、手寫畫布透明疊在上方 -->
+            <div class="relative rounded-xl border border-dashed border-[#2C2621]/20 overflow-hidden bg-transparent min-h-[340px] sm:min-h-[380px]">
+              <textarea id="letterContent" style="color: #4A3628;" placeholder="想打字就直接打字，想手寫就點右上角「直接手寫」覆蓋在信紙上寫字、簽名或畫小插圖 ✨" class="letter-textarea font-wenkai relative z-10 w-full min-h-[340px] sm:min-h-[380px] p-2 text-lg sm:text-xl placeholder:text-[#2C2621]/25"></textarea>
+              <canvas id="drawCanvas" class="absolute inset-0 z-20 w-full h-full block pointer-events-none"></canvas>
+              <p id="canvasHint" class="hidden pointer-events-none absolute inset-0 z-10 flex items-center justify-center text-base text-[#2C2621]/25 font-wenkai"></p>
+            </div>
+          </div>
+
+          <div id="drawArea" class="mt-2">
+            <!-- 田字格逐字手寫區塊（支援自動 / 手動定位切換） -->
+            <div id="glyphPadWrap" class="hidden mt-4 flex flex-col items-center gap-2 bg-[#F6F1E7] border border-[#2C2621]/15 rounded-2xl p-4">
+              <div class="flex items-center justify-between w-full max-w-[260px] text-[11px] text-[#6E7F71]">
+                <span class="font-semibold text-[#2C2621]">田字格手寫區</span>
+                <button type="button" onclick="clearGlyphCanvas()" class="text-[#A83B32] hover:underline">清除重寫</button>
+              </div>
+              <!-- 自動 / 手動定位切換 -->
+              <div class="inline-flex bg-[#EAE1D2] p-0.5 rounded-full border border-[#2C2621]/10">
+                <button id="glyphModeAutoBtn" type="button" onclick="setGlyphPlacementMode('auto')" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#2C2621] text-[#FFFDF8] transition-all">✨ 自動定位</button>
+                <button id="glyphModeManualBtn" type="button" onclick="setGlyphPlacementMode('manual')" class="px-3 py-1 rounded-full text-[11px] font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all">📍 手動定位</button>
+              </div>
+              <div class="relative w-48 h-48 rounded-xl bg-[#FFFDF8] border-2 border-[#A83B32]/40 overflow-hidden shadow-inner">
+                <!-- 田字格輔助線 -->
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div class="w-full h-px border-t border-dashed border-[#A83B32]/30"></div>
+                </div>
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div class="h-full w-px border-l border-dashed border-[#A83B32]/30"></div>
+                </div>
+                <canvas id="glyphCanvas" width="192" height="192" class="w-full h-full block touch-none cursor-crosshair"></canvas>
+              </div>
+              <button id="glyphCommitBtn" type="button" onclick="commitCurrentGlyph()" class="mt-1 px-5 py-1.5 rounded-full text-xs font-semibold bg-[#A83B32] text-[#FFFDF8] hover:bg-[#8E3028] shadow-sm transition-colors">
+                ✓ 立即放入信紙
+              </button>
+              <p id="glyphPlaceHint" class="text-[10px] text-[#6E7F71] text-center">寫完停頓約 0.9 秒，或點擊按鈕自動對齊排入信紙 ✨</p>
+            </div>
+          </div>
+
+          <!-- 拍立得/小紙條附件區 -->
+          <div class="mt-6 pt-5 border-t border-[#2C2621]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl text-xs font-medium bg-[#EFE8DA] hover:bg-[#E4DAC7] text-[#2C2621] transition-colors flex items-center gap-1.5">
+                <span>📷</span> 夾帶一張拍立得照片
+                <input id="photoUpload" type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+              </label>
+              <button onclick="attachStickerNote()" class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[#2C2621]/15 hover:bg-[#EFE8DA]/60 text-[#2C2621] transition-colors">
+                🎟️ 附上一張小紙條
+              </button>
+              <button id="removeAttachBtn" onclick="removeAttachment()" class="hidden text-xs text-[#A83B32] hover:underline ml-1">移除附件</button>
+            </div>
+            <p class="font-wenkai text-lg text-[#2C2621] text-right">— <span id="letterFooterSender">想念你的人</span></p>
+          </div>
+
+          <!-- 附件預覽 -->
+          <div id="attachmentPreviewWrap" class="hidden mt-5 flex justify-center sm:justify-start">
+            <div id="attachmentPreviewInner" class="polaroid-card max-w-[200px] text-center"></div>
+          </div>
+        </div>
+
+        <div class="mt-7 flex items-center justify-between gap-3">
+          <button onclick="goToStep(1)" class="px-5 py-3 rounded-full border border-[#2C2621]/20 text-xs sm:text-sm font-medium hover:bg-[#2C2621]/5 transition-colors">
+            ← 返回修改信封
+          </button>
+          <button onclick="goToStep(3)" class="px-8 py-3 rounded-full bg-[#A83B32] hover:bg-[#8E3028] text-[#FFFDF8] text-sm font-semibold shadow-md transition-all">
+            折好信紙，前往封蠟 →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== STEP 3：封蠟與寄出儀式 ===== -->
+      <div id="step-3" class="hidden animate-fade-up">
+        <div class="text-center mb-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#2C2621]">封蠟與寄出儀式</h2>
+          <p class="font-wenkai text-base text-[#6E7F71] mt-1">挑選一個代表這封信溫度的火漆印章，親手封存你的思念。</p>
+        </div>
+
+        <!-- 火漆客製選項 -->
+        <div class="max-w-md mx-auto bg-[#FFFDF8]/90 border border-[#2C2621]/10 rounded-2xl p-4 mb-7 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#6E7F71]">火漆顏色</span>
+            <div class="flex items-center gap-2.5">
+              <button onclick="setWaxColor('#A83B32', this)" title="酒紅" class="wax-btn w-7 h-7 rounded-full bg-[#A83B32] ring-2 ring-offset-2 ring-[#2C2621]"></button>
+              <button onclick="setWaxColor('#C4943A', this)" title="復古金" class="wax-btn w-7 h-7 rounded-full bg-[#C4943A]"></button>
+              <button onclick="setWaxColor('#45614C', this)" title="森林綠" class="wax-btn w-7 h-7 rounded-full bg-[#45614C]"></button>
+              <button onclick="setWaxColor('#9C7E66', this)" title="奶茶棕" class="wax-btn w-7 h-7 rounded-full bg-[#9C7E66]"></button>
+              <button onclick="setWaxColor('#5B6F82', this)" title="霧灰藍" class="wax-btn w-7 h-7 rounded-full bg-[#5B6F82]"></button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#6E7F71]">徽章印記</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setEmblem('❤️', this)" class="emblem-btn w-8 h-8 rounded-full border border-[#A83B32] bg-[#A83B32]/10 text-sm">❤️</button>
+              <button onclick="setEmblem('✦', this)" class="emblem-btn w-8 h-8 rounded-full border border-[#2C2621]/15 text-sm">✦</button>
+              <button onclick="setEmblem('🕊️', this)" class="emblem-btn w-8 h-8 rounded-full border border-[#2C2621]/15 text-sm">🕊️</button>
+              <button onclick="setEmblem('🌹', this)" class="emblem-btn w-8 h-8 rounded-full border border-[#2C2621]/15 text-sm">🌹</button>
+              <button onclick="setEmblem('🗝️', this)" class="emblem-btn w-8 h-8 rounded-full border border-[#2C2621]/15 text-sm">🗝️</button>
+              <button onclick="setEmblem('🌙', this)" class="emblem-btn w-8 h-8 rounded-full border border-[#2C2621]/15 text-sm">🌙</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 封蠟信封視覺 -->
+        <div class="max-w-md mx-auto mb-8">
+          <div id="sealEnvelope" class="relative w-full aspect-[16/10] rounded-2xl shadow-xl border border-[#2C2621]/10 overflow-hidden" style="background-color: #D9C09A;">
+            <div id="sealFlap" class="absolute inset-x-0 top-0 h-[56%] shadow-sm" style="background-color: #CBB086; clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+            <div class="absolute bottom-5 left-6 z-10 pointer-events-none">
+              <p id="sealDistance" class="text-[10px] font-bold text-[#A83B32] bg-[#FFFDF8]/80 inline-block px-2 py-0.5 rounded mb-1">思念專遞</p>
+              <p class="font-wenkai text-lg text-[#2C2621]">致：<span id="sealRecipient">親愛的你</span></p>
+              <p class="text-[11px] text-[#2C2621]/70">來自：<span id="sealSender">想念你的人</span></p>
+            </div>
+            <!-- 火漆印章 -->
+            <button id="waxStampVisual" onclick="triggerSealCeremony()" class="hidden absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 rounded-full flex items-center justify-center text-2xl text-white border-4 border-white/15 shadow-xl" style="background-color: #A83B32;">
+              <span id="waxStampEmblem">❤️</span>
+            </button>
+          </div>
+
+          <div id="sealBtnWrap" class="text-center mt-5">
+            <button onclick="triggerSealCeremony()" class="px-8 py-3 rounded-full bg-[#2C2621] hover:bg-[#3F3730] text-[#FFFDF8] text-sm font-semibold shadow-lg transition-all">
+              蓋上火漆印章
+            </button>
+          </div>
+        </div>
+
+        <!-- 封蠟完成後的寄出選項 -->
+        <div id="sendActionsPanel" class="hidden max-w-xl mx-auto animate-fade-up bg-[#FFFDF8] border border-[#2C2621]/10 rounded-2xl p-6 shadow-sm text-center space-y-4">
+          <p id="sealedDoneText" class="font-wenkai text-lg text-[#2C2621]">信件已封存完成 ✨ 現在你可以將它寄到對方手裡</p>
+          <p id="sealedCapsuleBanner" class="hidden text-xs bg-[#F7F1E3] border border-[#C4943A]/40 text-[#8A621B] px-4 py-2 rounded-xl inline-block"></p>
+
+          <!-- 私密加密保護（防止內容外洩） -->
+          <div class="bg-[#F6F1E7] border border-[#2C2621]/15 rounded-2xl p-4 text-left space-y-3">
+            <label class="flex items-center justify-between cursor-pointer select-none">
+              <span class="text-xs font-bold text-[#2C2621] flex items-center gap-1.5">
+                <span>🔐</span> 設定拆信密碼（AES-256 加密防外洩）
+              </span>
+              <input id="enableEncryption" type="checkbox" onchange="toggleEncryptionFields()" class="w-4 h-4 accent-[#A83B32] rounded" />
+            </label>
+            <div id="encryptionFields" class="hidden space-y-2.5 pt-1 border-t border-[#2C2621]/10">
+              <p class="text-[11px] font-semibold text-[#A83B32]">✨ 兩組可擇一填寫，或都填（對方只要輸入其中 1 組就能打開！）</p>
+              <div>
+                <label class="block text-[11px] text-[#6E7F71] mb-1">選項 A：數字 / 英文密碼</label>
+                <div class="relative">
+                  <input id="inputEncryptPass" type="text" placeholder="例如：20261221 或 love888" class="w-full px-3 py-2 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#A83B32] outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#6E7F71] mb-1">選項 B：中文通關密語</label>
+                <div class="relative">
+                  <input id="inputEncryptPhrase" type="text" placeholder="例如：我們第一次見面的咖啡店名" class="w-full px-3 py-2 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#A83B32] outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#6E7F71] mb-1">給對方的密語 / 密碼提示（會顯示在拆信畫面上，選填）</label>
+                <input id="inputEncryptHint" type="text" placeholder="例如：輸入我們的紀念日，或第一次約會的地點" class="w-full px-3 py-2 rounded-lg text-xs border border-[#2C2621]/20 bg-[#FFFDF8] focus:border-[#A83B32] outline-none" />
+              </div>
+              <p class="text-[10px] text-[#6E7F71] leading-relaxed">
+                🛡️ 啟用後，信件內容會在你的裝置上以 AES-256 加密。即使連結不小心外流，沒有密碼或密語的人也完全無法偷看內容。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button onclick="generateShareLink()" class="px-4 py-3.5 rounded-xl bg-[#A83B32] hover:bg-[#8E3028] text-[#FFFDF8] text-xs font-semibold flex flex-col items-center gap-1.5 shadow-sm transition-all">
+              <span class="text-lg">🔗</span>
+              生成專屬寄出連結
+            </button>
+            <button onclick="downloadLetterCardPNG()" class="px-4 py-3.5 rounded-xl bg-[#6E7F71] hover:bg-[#5A6A5D] text-[#FFFDF8] text-xs font-semibold flex flex-col items-center gap-1.5 shadow-sm transition-all">
+              <span class="text-lg">🖼️</span>
+              下載精美信件圖片
+            </button>
+            <button onclick="saveToMailbox()" class="px-4 py-3.5 rounded-xl bg-[#2C2621] hover:bg-[#3F3730] text-[#FFFDF8] text-xs font-semibold flex flex-col items-center gap-1.5 shadow-sm transition-all">
+              <span class="text-lg">📮</span>
+              投遞至信箱收藏
+            </button>
+          </div>
+          <div id="shareLinkBox" class="hidden pt-2 space-y-2">
+            <div class="flex items-center gap-2 bg-[#F6F1E7] p-2 rounded-xl border border-[#2C2621]/15">
+              <input id="shareLinkInput" type="text" readonly class="flex-1 bg-transparent text-xs px-2 outline-none text-[#2C2621]" />
+              <button onclick="copyShareLink()" class="px-3 py-1.5 rounded-lg bg-[#2C2621] text-[#FFFDF8] text-xs font-medium shrink-0">複製連結</button>
+            </div>
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <button onclick="copyCrossBorderMessage()" class="px-3.5 py-1.5 rounded-full bg-[#EFE8DA] hover:bg-[#E2D8C4] text-[#2C2621] text-[11px] font-medium border border-[#2C2621]/15 transition-colors">
+                📋 複製純文字祝福＋連結（適合微信 / QQ / WhatsApp）
+              </button>
+              <button onclick="sendViaEmail()" class="px-3.5 py-1.5 rounded-full bg-[#355070] hover:bg-[#2A4059] text-[#FFFDF8] text-[11px] font-medium transition-colors">
+                📧 用 Email 寄往國外（全球通用）
+              </button>
+            </div>
+            <p class="text-[11px] text-[#6E7F71] mt-1">對方點開連結後，會直接進入專屬的「拆信儀式」哦！</p>
+          </div>
+
+          <!-- 跨境與大陸地區傳送建議 -->
+          <div class="bg-[#EFE8DA]/70 border border-[#2C2621]/10 rounded-xl p-3.5 text-left space-y-1.5">
+            <p class="text-xs font-bold text-[#2C2621] flex items-center gap-1.5">
+              <span>🌍</span> 寄往國外 / 大陸地區的小提醒
+            </p>
+            <p class="text-[11px] text-[#2C2621]/75 leading-relaxed">
+              • <strong>寄往大陸（微信 / QQ / Email）</strong>：由於網路環境限制，部分外部連結可能無法直接開啟，強烈建議同步點選上方<strong>「下載精美信件圖片」</strong>直接發送，對方不用翻牆就能立即看到你的親筆字跡與溫度！
+            </p>
+            <p class="text-[11px] text-[#2C2621]/75 leading-relaxed">
+              • <strong>寄往歐美 / 日本 / 其他國家</strong>：可直接透過 WhatsApp、iMessage、LINE 或 Email 傳送加密連結，再另行傳送通關密語。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 B：信箱收藏 ==================== -->
+    <section id="view-mailbox" class="hidden animate-fade-up">
+      <div class="text-center mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-[#2C2621]">信箱收藏與漂流信</h2>
+        <p class="font-wenkai text-base text-[#6E7F71] mt-1">點擊任何一封信封，體驗拆開火漆、展開信紙的儀式感。</p>
+      </div>
+
+      <!-- 信箱分類篩選 -->
+      <div class="flex justify-center mb-7">
+        <div class="inline-flex bg-[#EAE1D2]/90 p-1 rounded-full border border-[#2C2621]/10">
+          <button onclick="setMailboxFilter('all', this)" class="mb-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#2C2621] text-[#FFFDF8] transition-all">全部信件</button>
+          <button onclick="setMailboxFilter('normal', this)" class="mb-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all">遠距離信</button>
+          <button onclick="setMailboxFilter('capsule', this)" class="mb-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all">⏳ 時光膠囊</button>
+        </div>
+      </div>
+
+      <div id="mailboxGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 D：密語開信（輸入密文＋密碼解密） ==================== -->
+    <section id="view-unlock" class="hidden animate-fade-up max-w-lg mx-auto py-4">
+      <div class="bg-[#FFFDF8] border border-[#A83B32]/25 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="text-center">
+          <div class="w-14 h-14 mx-auto rounded-full bg-[#F9ECEA] border border-[#A83B32]/25 flex items-center justify-center text-2xl mb-3">🔐</div>
+          <h2 class="font-wenkai text-2xl text-[#2C2621]">密語開信</h2>
+          <p class="text-xs text-[#6E7F71] mt-1">貼上收到的專屬連結或加密信碼，並輸入通關密語，即可安全拆信。</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-[#6E7F71] mb-1.5">1. 貼上加密連結或信件代碼（含 #letter= 亦可）</label>
+            <textarea id="manualCipherInput" rows="3" placeholder="在此貼上對方透過微信、LINE 或簡訊傳來的加密連結或代碼..." class="w-full px-3.5 py-2.5 rounded-xl text-xs border border-[#2C2621]/20 bg-[#F6F1E7] focus:border-[#A83B32] outline-none resize-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#6E7F71] mb-1.5">2. 輸入密語或密碼（中文、英文、數字皆可）</label>
+            <div class="relative">
+              <input id="manualCipherPass" type="password" placeholder="輸入你們約定好的密語或密碼..." onkeydown="if(event.key==='Enter') unlockFromManualInput()" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl text-sm border border-[#2C2621]/20 bg-[#F6F1E7] focus:border-[#A83B32] outline-none" />
+              <button type="button" onclick="togglePassVisibility('manualCipherPass', this)" title="顯示/隱藏" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[#6E7F71] hover:text-[#2C2621]">👁️</button>
+            </div>
+          </div>
+          <button onclick="unlockFromManualInput()" class="w-full py-3 rounded-full bg-[#A83B32] hover:bg-[#8E3028] text-[#FFFDF8] text-sm font-semibold shadow-md transition-all">
+            解密並打開信封
+          </button>
+          <p id="manualUnlockError" class="hidden text-xs text-[#A83B32] text-center font-medium"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 C：收件拆信儀式 (Opening Mode) ==================== -->
+    <section id="view-opening" class="hidden animate-fade-up max-w-xl mx-auto py-4">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#A83B32]/10 text-[#A83B32] text-xs font-semibold mb-2">你收到了一封遠距離手寫信</span>
+        <h2 id="openTitle" class="font-wenkai text-2xl text-[#2C2621]">輕觸火漆印章，拆開這份思念</h2>
+      </div>
+
+      <!-- 時光膠囊尚未到期鎖定畫面（直接開啟未到期分享連結時顯示） -->
+      <div id="lockedShareScreen" class="hidden bg-[#FFFDF8] border border-[#C4943A]/40 rounded-3xl p-8 sm:p-10 text-center shadow-xl space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-[#F7F1E3] border border-[#C4943A]/40 flex items-center justify-center text-3xl">🔒</div>
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#C4943A]/15 text-[#8A621B] text-xs font-semibold mb-2">時光膠囊尚未到期</span>
+          <h3 class="font-wenkai text-2xl text-[#2C2621]">致：<span id="lockedShareRecipient">未來的我</span></h3>
+          <p class="text-xs text-[#6E7F71] mt-1">這封信將於 <span id="lockedShareUnlockDate" class="font-semibold text-[#8A621B]"></span> 自動顯現</p>
+        </div>
+        <div class="bg-[#F6F1E7] rounded-2xl py-4 px-5 border border-[#2C2621]/10">
+          <p class="text-[11px] text-[#6E7F71] mb-1">距離自動解鎖還剩下</p>
+          <p id="lockedShareCountdown" class="font-mono text-lg sm:text-xl font-bold text-[#2C2621] tracking-wide">計算中...</p>
+        </div>
+        <p class="font-wenkai text-sm text-[#6E7F71]">請把這個連結好好保存起來，時間到的那一刻，信封會自動為你打開 ✨</p>
+        <button onclick="switchAppView('mailbox')" class="px-6 py-2.5 rounded-full border border-[#2C2621]/20 text-xs font-medium hover:bg-[#2C2621]/5 transition-colors">
+          先逛逛信箱收藏
+        </button>
+      </div>
+
+      <!-- 私密加密鎖定畫面（需輸入正確密語才能解密） -->
+      <div id="passwordGateScreen" class="hidden bg-[#FFFDF8] border border-[#A83B32]/30 rounded-3xl p-8 sm:p-10 text-center shadow-xl space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-[#F9ECEA] border border-[#A83B32]/30 flex items-center justify-center text-3xl">🔐</div>
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#A83B32]/10 text-[#A83B32] text-xs font-semibold mb-2">這是一封加密的私密手寫信</span>
+          <h3 class="font-wenkai text-2xl text-[#2C2621]">致：<span id="pwdGateRecipient">親愛的你</span></h3>
+          <p id="pwdGateHintWrap" class="hidden text-xs text-[#6E7F71] mt-2">
+            💡 提示：<span id="pwdGateHint" class="font-medium text-[#2C2621]"></span>
+          </p>
+        </div>
+        <div class="max-w-xs mx-auto space-y-3">
+          <div class="relative">
+            <input id="pwdGateInput" type="password" placeholder="輸入密碼或密語（2 選 1）..." onkeydown="if(event.key==='Enter') submitPasswordUnlock()" class="w-full pl-4 pr-10 py-3 rounded-xl text-sm text-center border border-[#2C2621]/20 bg-[#F6F1E7] focus:border-[#A83B32] outline-none" />
+            <button type="button" onclick="togglePassVisibility('pwdGateInput', this)" title="顯示/隱藏" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-[#6E7F71] hover:text-[#2C2621]">👁️</button>
+          </div>
+          <button onclick="submitPasswordUnlock()" class="w-full py-3 rounded-full bg-[#A83B32] hover:bg-[#8E3028] text-[#FFFDF8] text-sm font-semibold shadow-md transition-all">
+            解密並準備拆信
+          </button>
+        </div>
+        <p id="pwdGateError" class="hidden text-xs text-[#A83B32] font-medium">密碼或密語不正確，請再確認一次喔</p>
+      </div>
+
+      <!-- 閉合信封 → 拆開動畫舞台 -->
+      <div id="openingStageWrap" class="envelope-stage relative mb-8">
+        <div id="openingEnvelope" class="relative w-full aspect-[16/10] rounded-2xl shadow-2xl border border-[#2C2621]/10 overflow-hidden" style="background-color: #D9C09A;">
+          <div id="openLiner" class="absolute inset-x-3 top-0 h-[56%] liner-stripes" style="clip-path: polygon(0 0, 100% 0, 50% 98%);"></div>
+          <div id="openFlap" class="envelope-flap-3d absolute inset-x-0 top-0 h-[56%] z-20 shadow-sm" style="background-color: #CBB086; clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+          <!-- 郵票與郵戳 -->
+          <div class="absolute top-4 right-5 z-10 flex items-start gap-2 pointer-events-none">
+            <div class="w-14 h-14 rounded-full border border-dashed border-[#2C2621]/45 flex flex-col items-center justify-center text-[#2C2621]/70 -rotate-12 mt-1">
+              <span id="openRoute" class="text-[8px] font-bold text-center px-1 leading-tight"></span>
+              <span id="openDateStamp" class="text-[7px]"></span>
+            </div>
+            <div class="w-12 h-14 bg-[#FFFDF8] p-1 rounded shadow border border-dashed border-[#2C2621]/20 flex flex-col items-center justify-between">
+              <span id="openStampIcon" class="text-xl">🗼</span>
+              <span id="openStampText" class="text-[7px] font-bold text-[#A83B32]"></span>
+            </div>
+          </div>
+
+          <!-- 距離標籤 -->
+          <div class="absolute top-5 left-5 z-10 pointer-events-none">
+            <span id="openDistance" class="inline-block px-2 py-0.5 rounded bg-[#FFFDF8]/80 text-[#A83B32] text-[10px] font-bold"></span>
+          </div>
+
+          <!-- 收寄件人 -->
+          <div class="absolute bottom-5 left-6 z-10 pointer-events-none bg-[#FFFDF8]/80 rounded-xl px-3.5 py-2 border border-[#2C2621]/10">
+            <p class="font-wenkai text-lg text-[#2C2621]">致：<span id="openRecipient"></span></p>
+            <p class="text-[11px] text-[#6E7F71]">來自：<span id="openSender"></span></p>
+          </div>
+
+          <!-- 火漆按鈕 -->
+          <button id="openWaxBtn" onclick="performOpenCeremony()" class="absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-16 h-16 rounded-full flex items-center justify-center text-2xl text-white border-4 border-white/20 shadow-xl hover:scale-105 transition-transform cursor-pointer" style="background-color: #A83B32;">
+            <span id="openWaxEmblem">❤️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 滑出的信件內容 -->
+      <div id="openedLetterCard" class="hidden animate-fade-up">
+        <div id="openedPaper" class="paper-lined rounded-2xl p-7 sm:p-10 border border-[#2C2621]/10 shadow-xl">
+          <div class="flex items-center justify-between mb-5">
+            <span id="openedDistanceBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-[#A83B32]/10 text-[#A83B32] font-medium"></span>
+            <span id="openedDate" class="text-xs text-[#6E7F71]"></span>
+          </div>
+          <h3 class="font-wenkai text-xl text-[#2C2621] mb-4">致：<span id="openedRecipient"></span></h3>
+          <div id="openedBody" class="min-h-[160px] whitespace-pre-wrap leading-[2] text-lg"></div>
+          <div id="openedAttachmentWrap" class="hidden mt-6 flex justify-center"></div>
+          <div class="mt-8 pt-4 border-t border-[#2C2621]/10 flex items-center justify-between">
+            <span id="openedWaxBadge" class="w-9 h-9 rounded-full flex items-center justify-center text-base text-white shadow-sm"></span>
+            <p class="font-wenkai text-xl text-[#2C2621]">— <span id="openedSender"></span></p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="replyToOpenedLetter()" class="w-full sm:w-auto px-7 py-3 rounded-full bg-[#A83B32] hover:bg-[#8E3028] text-[#FFFDF8] text-sm font-semibold shadow-md transition-all">
+            ✍️ 回信給對方
+          </button>
+          <button onclick="switchAppView('mailbox')" class="w-full sm:w-auto px-7 py-3 rounded-full border border-[#2C2621]/20 text-sm font-medium hover:bg-[#2C2621]/5 transition-colors">
+            返回信箱收藏
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 時光膠囊到期自動通知橫幅 -->
+  <div id="capsuleAlertBanner" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-[#2C2621] text-[#FFFDF8] border border-[#C4943A]/60 rounded-2xl p-4 shadow-2xl flex items-center gap-3 animate-fade-up">
+    <span class="w-10 h-10 rounded-full bg-[#C4943A] text-white flex items-center justify-center text-lg shrink-0">⏳</span>
+    <div class="flex-1 min-w-0">
+      <p class="text-xs font-bold text-[#F3D58D]">時光膠囊已到期解鎖！</p>
+      <p id="capsuleAlertText" class="font-wenkai text-sm truncate">給未來的自己：點擊立即拆閱</p>
+    </div>
+    <button id="capsuleAlertOpenBtn" class="px-3.5 py-2 rounded-full bg-[#A83B32] hover:bg-[#8E3028] text-white text-xs font-semibold shrink-0 transition-colors">立即拆閱</button>
+    <button onclick="document.getElementById('capsuleAlertBanner').classList.add('hidden')" class="text-white/50 hover:text-white text-sm px-1">✕</button>
+  </div>
+
+  <!-- Toast 輕量提示 -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#2C2621] text-[#FFFDF8] text-xs sm:text-sm shadow-lg pointer-events-none"></div>
+
+  <script>
+    // ==================== Web Audio API 溫柔合成音效與背景音樂 ====================
+    let audioCtx = null;
+    let ambientNode = null;
+    let bgmTimer = null;
+    let bgmMode = 'off';
+    let bgmStep = 0;
+    let customAudioEl = null;
+    let customAudioUrl = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function stopAllBgm() {
+      if (ambientNode) {
+        try { ambientNode.stop(); } catch (e) {}
+        ambientNode = null;
+      }
+      if (bgmTimer) {
+        clearInterval(bgmTimer);
+        bgmTimer = null;
+      }
+      if (customAudioEl) {
+        try { customAudioEl.pause(); } catch (e) {}
+      }
+      bgmMode = 'off';
+    }
+    let glyphItems = []; // { type: 'char'|'space'|'newline', dataUrl?: string, x?: number, y?: number }
+    let glyphCursor = { col: 0, row: 0 };
+    let glyphPlacementMode = 'auto'; // 'auto' | 'manual'
+
+    function setGlyphPlacementMode(mode) {
+      glyphPlacementMode = mode;
+      clearTimeout(autoCommitTimer);
+      pendingGlyphDataUrl = null;
+      const btnAuto = document.getElementById('glyphModeAutoBtn');
+      const btnManual = document.getElementById('glyphModeManualBtn');
+      const commitBtn = document.getElementById('glyphCommitBtn');
+      const hint = document.getElementById('glyphPlaceHint');
+
+      if (mode === 'auto') {
+        btnAuto.className = 'px-3 py-1 rounded-full text-[11px] font-semibold bg-[#2C2621] text-[#FFFDF8] transition-all';
+        btnManual.className = 'px-3 py-1 rounded-full text-[11px] font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all';
+        if (commitBtn) commitBtn.textContent = '✓ 立即放入信紙';
+        if (hint) hint.textContent = '寫完停頓約 0.9 秒，或點擊按鈕自動對齊排入信紙 ✨';
+        showToast('已切換為「✨ 自動定位（依序排好）」');
+      } else {
+        btnManual.className = 'px-3 py-1 rounded-full text-[11px] font-semibold bg-[#A83B32] text-[#FFFDF8] transition-all';
+        btnAuto.className = 'px-3 py-1 rounded-full text-[11px] font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all';
+        if (commitBtn) commitBtn.textContent = '✓ 選取並點擊信紙放置';
+        if (hint) hint.textContent = '寫完一個字 → 點擊按鈕 → 再點一下上方信紙你想放的位置 ✨';
+        showToast('已切換為「📍 手動定位（點擊信紙任意位置放置）」');
+      }
+    }
+
+    function initGlyphCanvas() {
+      const size = 192;
+      const dpr = window.devicePixelRatio || 1;
+      glyphCanvas.width = size * dpr;
+      glyphCanvas.height = size * dpr;
+      gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gCtx.lineCap = 'round';
+      gCtx.lineJoin = 'round';
+    }
+
+    function toggleAutoAlignMode() {
+      autoAlignEnabled = document.getElementById('autoAlignToggle').checked;
+      document.getElementById('autoAlignControls').classList.toggle('hidden', !autoAlignEnabled);
+      document.getElementById('glyphPadWrap').classList.toggle('hidden', !autoAlignEnabled);
+      if (autoAlignEnabled) {
+        initGlyphCanvas();
+        resizeCanvas();
+        showToast('已開啟田字格逐字模式，可自由切換「自動定位」或「手動定位」✨');
+      }
+    }
+
+    // 輕柔翻紙音效
+    function playPaperSound() {
+      try {
+        const ctx = getAudioCtx();
+        const bufferSize = ctx.sampleRate * 0.14;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize) * 0.08;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1200;
+        noise.connect(filter);
+        filter.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    // 火漆蓋章沉穩音效
+    function playStampSound() {
+      playSoftNote(110, 0.18, 'triangle', 0.18);
+      setTimeout(() => playSoftNote(75, 0.22, 'sine', 0.12), 40);
+    }
+
+    // 解鎖／傳送溫柔風鈴聲
+    function playChimeSound() {
+      playSoftNote(523.25, 0.9, 'sine', 0.08);
+      setTimeout(() => playSoftNote(659.25, 1.0, 'sine', 0.07), 110);
+      setTimeout(() => playSoftNote(783.99, 1.2, 'sine', 0.06), 220);
+    }
+
+    function playSoftNote(freq, duration, type = 'sine', peakGain = 0.08) {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+        filter.type = 'lowpass';
+        filter.frequency.value = type === 'triangle' ? 1100 : 2200;
+
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(peakGain, ctx.currentTime + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + duration + 0.05);
+      } catch (e) {}
+    }
+
+    function changeBgmMode(mode) {
+      stopAllBgm();
+      const icon = document.getElementById('ambientIcon');
+      bgmMode = mode;
+      bgmStep = 0;
+
+      if (mode === 'off') {
+        icon.textContent = '🔇';
+        return;
+      }
+
+      if (mode === 'custom') {
+        document.getElementById('customBgmInput').value = '';
+        document.getElementById('customBgmInput').click();
+        return;
+      }
+
+      if (mode === 'piano') {
+        // 治癒系 Fmaj7 - Em7 - Dm7 - Cmaj7 溫柔鋼琴分解和弦
+        const pianoNotes = [
+          261.63, 329.63, 392.00, 493.88,
+          246.94, 293.66, 392.00, 440.00,
+          220.00, 261.63, 329.63, 392.00,
+          196.00, 246.94, 293.66, 349.23,
+        ];
+        icon.textContent = '🎹';
+        playSoftNote(pianoNotes[0], 2.2, 'triangle', 0.06);
+        bgmStep = 1;
+        bgmTimer = setInterval(() => {
+          const freq = pianoNotes[bgmStep % pianoNotes.length];
+          playSoftNote(freq, 2.2, 'triangle', 0.06);
+          bgmStep++;
+        }, 900);
+        showToast('已播放：溫柔鋼琴旋律 🎹');
+        return;
+      }
+
+      if (mode === 'musicbox') {
+        // 清脆懷舊的八音盒旋律
+        const boxNotes = [
+          523.25, 659.25, 783.99, 659.25,
+          587.33, 698.46, 880.00, 698.46,
+          493.88, 587.33, 783.99, 587.33,
+          523.25, 659.25, 783.99, 1046.50,
+        ];
+        icon.textContent = '🎶';
+        playSoftNote(boxNotes[0], 1.6, 'sine', 0.045);
+        bgmStep = 1;
+        bgmTimer = setInterval(() => {
+          const freq = boxNotes[bgmStep % boxNotes.length];
+          playSoftNote(freq, 1.6, 'sine', 0.045);
+          bgmStep++;
+        }, 720);
+        showToast('已播放：復古八音盒 🎶');
+        return;
+      }
+
+      if (mode === 'rain') {
+        // 溫柔微雨白噪音
+        try {
+          const ctx = getAudioCtx();
+          const bufferSize = ctx.sampleRate * 2;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let lastOut = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = data[i];
+            data[i] *= 0.25;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 650;
+          src.connect(filter);
+          filter.connect(ctx.destination);
+          src.start();
+          ambientNode = src;
+          icon.textContent = '🌧️';
+          showToast('已播放：微雨白噪音 🌧️');
+        } catch (e) {}
+      }
+    }
+
+    // ==================== 全域狀態 ====================
+    const STORAGE_KEY = 'warmth_mail_studio_v2';
+    const today = new Date();
+    const shortDate = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+
+    const state = {
+      sendMode: 'other', // 'other' | 'future'
+      unlockAt: null,    // timestamp ms
+      mailboxFilter: 'all', // 'all' | 'normal' | 'capsule'
+      unlockedNotifiedIds: new Set(),
+      envColor: '#D9C09A',
+      flapColor: '#CBB086',
+      envTextColor: '#2C2621',
+      liner: 'liner-stripes',
+      stampIcon: '🗼',
+      paper: 'lined',
+      fontClass: 'font-wenkai',
+      inkColor: '#4A3628',
+      inputMode: 'both',
+      penColor: '#2C2621',
+      isEraser: false,
+      waxColor: '#A83B32',
+      emblem: '❤️',
+      attachment: null, // { type: 'photo'|'note', data: string, caption?: string }
+      strokes: [],
+      isDrawing: false,
+      hasDrawn: false,
+      currentOpenedLetter: null,
+    };
+
+    const warmPrompts = [
+      '今天傍晚的風很溫柔，我在這裡想著遠方的你，不知道你那邊的天氣怎麼樣？',
+      '雖然我們隔著幾百公里，但抬頭看著同一片夜空的時候，總覺得你其實離我很近。',
+      '有些話傳 LINE 太快，快到來不及感受溫度。所以我想把這份思念慢慢寫下來寄給你。',
+      '好久不見，最近過得好嗎？如果累了，記得給自己一個大大的擁抱。',
+    ];
+
+    const seedLetters = [
+      {
+        id: 'seed-1',
+        envColor: '#D9C09A', flapColor: '#CBB086', liner: 'liner-stars',
+        stampIcon: '🌙', stampText: '1221',
+        route: '台北 → 高雄', distance: '思念專遞 · 跨越 350 公里', date: '2026.12.21',
+        recipient: '高雄的你', sender: '台北的夜空',
+        paper: 'lined', fontClass: 'font-wenkai', inkColor: '#4A3628',
+        waxColor: '#A83B32', emblem: '❤️', type: 'text',
+        content: '剛下班走到捷運站，突然覺得今晚的風好涼。\n\n想起我們以前總是在十二月約好一起喝熱可可，現在雖然住在不同的城市，但只要看到熟悉的霓虹燈，還是會忍不住想傳訊息跟你說：「嘿，我好想你。」\n\n照顧好自己，下個月見。',
+        attachment: { type: 'note', caption: '兌換券：見面時一起去吃熱騰騰的拉麵 🍜' },
+      },
+      {
+        id: 'seed-2',
+        envColor: '#CBD5CB', flapColor: '#BAC7BA', liner: 'liner-botanical',
+        stampIcon: '🕊️', stampText: 'MISS',
+        route: '京都 → 台灣', distance: '航空思念 · 跨越 2,100 公里', date: '2026.12.16',
+        recipient: '一直陪著我的老友', sender: '鴨川邊的旅人',
+        paper: 'frame', fontClass: 'font-wenkai', inkColor: '#3A5440',
+        waxColor: '#45614C', emblem: '✦', type: 'text',
+        content: '這幾天在京都散步，看到巷口有一間很小很安靜的咖啡店，老闆煮咖啡的背影讓我想起了我們大學常去的那一家。\n\n有些友誼不用天天聯絡，但只要一想起，心裡就會暖暖的。\n\n回台灣後我們一定要找個下午好好聊聊。',
+        attachment: null,
+      },
+      {
+        id: 'seed-3',
+        envColor: '#323E54', flapColor: '#273144', liner: 'liner-stars',
+        stampIcon: '⛰️', stampText: '2029',
+        route: '現在 → 未來', distance: 'TIME CAPSULE · 於 2029-12-21 解鎖', date: '2026.12.21',
+        recipient: '三年後的自己', sender: '2026年冬天的我',
+        paper: 'grid', fontClass: 'font-wenkai', inkColor: '#243B5C',
+        waxColor: '#C4943A', emblem: '🗝️', type: 'text',
+        isTimeCapsule: true,
+        unlockAt: new Date(Date.now() + 3 * 365 * 24 * 60 * 60 * 1000).getTime(),
+        content: '三年後的你還好嗎？\n\n希望你已經學會不要那麼容易焦慮，也依然保有一顆容易為小事感動的心。\n\n謝謝你一直那麼努力地走到現在。',
+        attachment: null,
+      },
+    ];
+
+    // 初始化日期
+    document.getElementById('prevPostmarkDate').textContent = shortDate;
+    document.getElementById('letterDateLabel').textContent = shortDate;
+
+    // ==================== 視圖與步驟切換 ====================
+    function switchAppView(view) {
+      document.getElementById('view-studio').classList.add('hidden');
+      document.getElementById('view-mailbox').classList.add('hidden');
+      document.getElementById('view-opening').classList.add('hidden');
+      document.getElementById('view-unlock').classList.add('hidden');
+      const ns = document.getElementById('nav-studio');
+      const nm = document.getElementById('nav-mailbox');
+      const nu = document.getElementById('nav-unlock');
+      const inactiveCls = 'px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#2C2621]/75 hover:text-[#2C2621]';
+      const activeCls = 'px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#2C2621] text-[#FFFDF8] shadow-sm';
+
+      ns.className = inactiveCls;
+      nm.className = inactiveCls;
+      nu.className = inactiveCls;
+
+      if (view === 'studio') {
+        document.getElementById('view-studio').classList.remove('hidden');
+        ns.className = activeCls;
+      } else if (view === 'mailbox') {
+        document.getElementById('view-mailbox').classList.remove('hidden');
+        nm.className = activeCls;
+        renderMailbox();
+      } else if (view === 'unlock') {
+        document.getElementById('view-unlock').classList.remove('hidden');
+        nu.className = activeCls;
+        document.getElementById('manualUnlockError').classList.add('hidden');
+      } else if (view === 'opening') {
+        document.getElementById('view-opening').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStep(step) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`step-${i}`).classList.add('hidden');
+        const dot = document.getElementById(`step-dot-${i}`);
+        const txt = document.getElementById(`step-text-${i}`);
+        if (i === step) {
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-[#A83B32] text-[#FFFDF8] shadow-sm transition-all';
+          txt.className = 'text-xs font-semibold text-[#2C2621]';
+        } else if (i < step) {
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-[#6E7F71] text-[#FFFDF8] transition-all';
+          txt.className = 'text-xs font-medium text-[#6E7F71]';
+        } else {
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-[#E5DCCB] text-[#2C2621]/60 transition-all';
+          txt.className = 'text-xs font-medium text-[#6E7F71]';
+        }
+      });
+
+      document.getElementById(`step-${step}`).classList.remove('hidden');
+      playPaperSound();
+
+      const rec = document.getElementById('inputRecipient').value.trim() || '親愛的你';
+      const snd = document.getElementById('inputSender').value.trim() || '遠方想念你的人';
+      document.getElementById('letterHeaderRecipient').textContent = rec;
+      document.getElementById('letterFooterSender').textContent = snd;
+
+      if (step === 2 && (state.inputMode === 'draw' || state.inputMode === 'both')) setTimeout(resizeCanvas, 60);
+      if (step === 3) {
+        document.getElementById('sealEnvelope').style.backgroundColor = state.envColor;
+        document.getElementById('sealFlap').style.backgroundColor = state.flapColor;
+        document.getElementById('sealRecipient').textContent = rec;
+        document.getElementById('sealSender').textContent = snd;
+        document.getElementById('sealDistance').textContent = document.getElementById('inputDistance').value.trim() || '思念專遞';
+        document.getElementById('waxStampVisual').classList.add('hidden');
+        document.getElementById('sealBtnWrap').classList.remove('hidden');
+        document.getElementById('sendActionsPanel').classList.add('hidden');
+        document.getElementById('shareLinkBox').classList.add('hidden');
+        document.getElementById('sealedCapsuleBanner').classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 時光膠囊模式與時間格式化 ====================
+    function formatDateTimeLocal(ts) {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatDisplayDate(ts) {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function formatDisplayDateTime(ts) {
+      const d = new Date(ts);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function formatCountdown(ms) {
+      if (ms <= 0) return '0 天 00 時 00 分 00 秒';
+      const totalSec = Math.floor(ms / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return `${days} 天 ${pad(hours)} 時 ${pad(mins)} 分 ${pad(secs)} 秒`;
+    }
+
+    function setSendMode(mode) {
+      state.sendMode = mode;
+      const btnOther = document.getElementById('sendModeOther');
+      const btnFuture = document.getElementById('sendModeFuture');
+      const cfg = document.getElementById('timeCapsuleConfig');
+
+      if (mode === 'future') {
+        btnFuture.className = 'px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#C4943A] text-[#FFFDF8] shadow-sm';
+        btnOther.className = 'px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#2C2621]/75 hover:text-[#2C2621]';
+        cfg.classList.remove('hidden');
+        if (!document.getElementById('inputRecipient').value.trim()) {
+          document.getElementById('inputRecipient').value = '未來的我';
+        }
+        if (!document.getElementById('inputSender').value.trim()) {
+          document.getElementById('inputSender').value = '現在的我';
+        }
+        document.getElementById('inputRoute').value = '現在 → 未來';
+        const firstBtn = document.querySelector('.capsule-preset-btn');
+        setCapsulePreset('1y', firstBtn);
+      } else {
+        btnOther.className = 'px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#2C2621] text-[#FFFDF8] shadow-sm';
+        btnFuture.className = 'px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all text-[#2C2621]/75 hover:text-[#2C2621]';
+        cfg.classList.add('hidden');
+        state.unlockAt = null;
+        document.getElementById('inputRoute').value = '高雄 → 台北';
+        document.getElementById('inputDistance').value = '思念專遞 · 跨越 300 公里';
+        syncEnvelopePreview();
+      }
+    }
+
+    function setCapsulePreset(preset, btn) {
+      const now = new Date();
+      let targetTs;
+      if (preset === '1y') targetTs = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate(), now.getHours(), now.getMinutes()).getTime();
+      else if (preset === '3y') targetTs = new Date(now.getFullYear() + 3, now.getMonth(), now.getDate(), now.getHours(), now.getMinutes()).getTime();
+      else if (preset === '5y') targetTs = new Date(now.getFullYear() + 5, now.getMonth(), now.getDate(), now.getHours(), now.getMinutes()).getTime();
+      else if (preset === '10y') targetTs = new Date(now.getFullYear() + 10, now.getMonth(), now.getDate(), now.getHours(), now.getMinutes()).getTime();
+      else if (preset === '10s') targetTs = Date.now() + 10 * 1000;
+
+      state.unlockAt = targetTs;
+      document.getElementById('inputUnlockDateTime').value = formatDateTimeLocal(targetTs);
+      document.getElementById('inputDistance').value = `TIME CAPSULE · 於 ${formatDisplayDate(targetTs)} 解鎖`;
+      document.getElementById('inputStampText').value = String(new Date(targetTs).getFullYear());
+      syncEnvelopePreview();
+
+      document.querySelectorAll('.capsule-preset-btn').forEach(b => {
+        b.classList.remove('bg-[#C4943A]', 'text-[#FFFDF8]');
+      });
+      if (btn && preset !== '10s') {
+        btn.classList.add('bg-[#C4943A]', 'text-[#FFFDF8]');
+      }
+      if (preset === '10s') {
+        showToast('已設為 10 秒後解鎖，封蠟投遞至信箱即可體驗自動顯現 ✨');
+      }
+    }
+
+    function onCustomUnlockChange() {
+      const val = document.getElementById('inputUnlockDateTime').value;
+      if (!val) return;
+      const ts = new Date(val).getTime();
+      if (isNaN(ts)) return;
+      state.unlockAt = ts;
+      document.getElementById('inputDistance').value = `TIME CAPSULE · 於 ${formatDisplayDate(ts)} 解鎖`;
+      document.getElementById('inputStampText').value = String(new Date(ts).getFullYear());
+      syncEnvelopePreview();
+    }
+
+    // ==================== STEP 1：信封設計 ====================
+    function setEnvColor(key, mainColor, flapColor, textColor) {
+      state.envColor = mainColor;
+      state.flapColor = flapColor;
+      state.envTextColor = textColor;
+      document.getElementById('designerEnvelope').style.backgroundColor = mainColor;
+      document.getElementById('designerFlap').style.backgroundColor = flapColor;
+    }
+
+    function setLiner(linerClass, btn) {
+      state.liner = linerClass;
+      const el = document.getElementById('designerLiner');
+      el.className = `absolute inset-x-3 top-0 h-3/5 ${linerClass} transition-all duration-300`;
+      document.querySelectorAll('.liner-btn').forEach(b => b.classList.remove('border-[#A83B32]'));
+      btn.classList.add('border-[#A83B32]');
+    }
+
+    function togglePreviewFlap() {
+      const wrap = document.getElementById('designerEnvelopeWrap');
+      const isOpen = wrap.classList.toggle('envelope-is-open');
+      document.getElementById('previewFlapBtnText').textContent = isOpen ? '闔上信封上蓋' : '掀開預覽內襯';
+      playPaperSound();
+    }
+
+    function setStamp(icon, btn) {
+      state.stampIcon = icon;
+      document.getElementById('prevStampIcon').textContent = icon;
+      document.querySelectorAll('.stamp-btn').forEach(b => {
+        b.className = 'stamp-btn w-9 h-9 rounded-lg border border-[#2C2621]/15 hover:border-[#A83B32] text-lg';
+      });
+      btn.className = 'stamp-btn w-9 h-9 rounded-lg border border-[#A83B32] bg-[#A83B32]/10 text-lg';
+    }
+
+    function syncEnvelopePreview() {
+      document.getElementById('prevStampText').textContent = document.getElementById('inputStampText').value.trim() || '1221';
+      document.getElementById('prevRecipient').textContent = document.getElementById('inputRecipient').value.trim() || '親愛的你';
+      document.getElementById('prevSender').textContent = document.getElementById('inputSender').value.trim() || '遠方想念你的人';
+      document.getElementById('prevPostmarkRoute').textContent = document.getElementById('inputRoute').value.trim() || '高雄 → 台北';
+      document.getElementById('prevDistanceLabel').textContent = document.getElementById('inputDistance').value.trim() || '思念專遞';
+    }
+
+    function setQuickRoute(route, distance, stampCode) {
+      document.getElementById('inputRoute').value = route;
+      document.getElementById('inputDistance').value = distance;
+      document.getElementById('inputStampText').value = stampCode;
+      syncEnvelopePreview();
+      showToast(`已切換航線：${route} ✈️`);
+    }
+
+    // ==================== STEP 2：寫信與附件 ====================
+    let activeLayer = 'type'; // 'type' | 'draw'
+
+    function setActiveLayer(layer) {
+      activeLayer = layer;
+      const drawCanvasEl = document.getElementById('drawCanvas');
+      const btnT = document.getElementById('layerTypeBtn');
+      const btnD = document.getElementById('layerDrawBtn');
+      if (layer === 'draw') {
+        drawCanvasEl.classList.remove('pointer-events-none');
+        btnD.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#A83B32] text-[#FFFDF8] transition-all';
+        btnT.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all';
+        resizeCanvas();
+        showToast('已切換為「✍️ 直接手寫」，可以直接在信紙上書寫或畫畫');
+      } else {
+        drawCanvasEl.classList.add('pointer-events-none');
+        btnT.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#2C2621] text-[#FFFDF8] transition-all';
+        btnD.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all';
+        document.getElementById('letterContent').focus();
+      }
+    }
+
+    function setInputMode(mode) {
+      state.inputMode = mode;
+      const tA = document.getElementById('typeArea');
+      const dA = document.getElementById('drawArea');
+      const tT = document.getElementById('type-tools');
+      const dT = document.getElementById('draw-tools');
+      const bBoth = document.getElementById('mode-both');
+      const bT = document.getElementById('mode-type');
+      const bD = document.getElementById('mode-draw');
+
+      const activeCls = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#FFFDF8] text-[#2C2621] shadow-sm transition-all';
+      const inactiveCls = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-[#2C2621]/65 hover:text-[#2C2621] transition-all';
+
+      bBoth.className = inactiveCls;
+      bT.className = inactiveCls;
+      bD.className = inactiveCls;
+
+      tA.classList.remove('hidden');
+      dA.classList.remove('hidden');
+
+      if (mode === 'both') {
+        tT.classList.remove('hidden');
+        dT.classList.remove('hidden');
+        bBoth.className = activeCls;
+        setActiveLayer('type');
+        setTimeout(resizeCanvas, 60);
+      } else if (mode === 'type') {
+        tT.classList.remove('hidden');
+        dT.classList.add('hidden');
+        bT.className = activeCls;
+        setActiveLayer('type');
+      } else {
+        tT.classList.add('hidden');
+        dT.classList.remove('hidden');
+        bD.className = activeCls;
+        setActiveLayer('draw');
+        setTimeout(resizeCanvas, 60);
+      }
+    }
+
+    function setPaper(paperKey, btn) {
+      state.paper = paperKey;
+      const p = document.getElementById('letterPaper');
+      p.className = `paper-${paperKey} rounded-2xl p-6 sm:p-10 md:p-12 border border-[#2C2621]/10 transition-all`;
+      document.querySelectorAll('.paper-btn').forEach(b => {
+        b.classList.remove('border-2', 'border-[#A83B32]', 'font-medium');
+        b.classList.add('border', 'border-[#2C2621]/20');
+      });
+      btn.classList.remove('border', 'border-[#2C2621]/20');
+      btn.classList.add('border-2', 'border-[#A83B32]', 'font-medium');
+    }
+
+    function changeFont(fc) {
+      state.fontClass = fc;
+      const ta = document.getElementById('letterContent');
+      ta.classList.remove('font-wenkai', 'font-hand', 'font-brush', 'font-serif');
+      ta.classList.add(fc);
+    }
+
+    function setInkColor(color, btn) {
+      state.inkColor = color;
+      document.getElementById('letterContent').style.color = color;
+      document.querySelectorAll('.ink-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-[#A83B32]'));
+      btn.classList.add('ring-2', 'ring-offset-1', 'ring-[#A83B32]');
+    }
+
+    function insertWarmPrompt() {
+      const ta = document.getElementById('letterContent');
+      const p = warmPrompts[Math.floor(Math.random() * warmPrompts.length)];
+      ta.value = ta.value.trim() ? ta.value.trimEnd() + '\n\n' + p : p;
+      ta.focus();
+    }
+
+    // 附件：拍立得 / 小紙條
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.attachment = { type: 'photo', data: ev.target.result, caption: '夾帶給你的小風景' };
+        renderAttachmentPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function attachStickerNote() {
+      const notes = [
+        '兌換券：見面時一個長長的擁抱 🫂',
+        '小紙條：今天也要記得好好吃飯哦 🍚',
+        '兌換券：一起去喝一杯熱熱的拿鐵 ☕',
+        '秘密紙條：其實我一直很想你 💌',
+      ];
+      const caption = notes[Math.floor(Math.random() * notes.length)];
+      state.attachment = { type: 'note', caption };
+      renderAttachmentPreview();
+    }
+
+    function renderAttachmentPreview() {
+      const wrap = document.getElementById('attachmentPreviewWrap');
+      const inner = document.getElementById('attachmentPreviewInner');
+      const rmBtn = document.getElementById('removeAttachBtn');
+      if (!state.attachment) {
+        wrap.classList.add('hidden');
+        rmBtn.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      rmBtn.classList.remove('hidden');
+      if (state.attachment.type === 'photo') {
+        inner.innerHTML = `<img src="${state.attachment.data}" class="w-full h-36 object-cover rounded-sm mb-2" /><p class="font-wenkai text-xs text-[#2C2621]">${state.attachment.caption}</p>`;
+      } else {
+        inner.innerHTML = `<div class="bg-[#F9F2DF] p-4 rounded border border-dashed border-[#A83B32]/40 font-wenkai text-sm text-[#2C2621]">${state.attachment.caption}</div>`;
+      }
+    }
+
+    function removeAttachment() {
+      state.attachment = null;
+      document.getElementById('photoUpload').value = '';
+      renderAttachmentPreview();
+    }
+
+    // ==================== 繪圖畫布 ====================
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = window.devicePixelRatio || 1;
+      const targetHeight = window.innerWidth >= 640 ? 420 : 380;
+      const temp = state.hasDrawn ? canvas.toDataURL() : null;
+      canvas.width = rect.width * dpr;
+      canvas.height = targetHeight * dpr;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = targetHeight + 'px';
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (temp) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, targetHeight);
+        img.src = temp;
+      }
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      return { x, y };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      state.isDrawing = true;
+      state.hasDrawn = true;
+      document.getElementById('canvasHint').classList.add('hidden');
+      const pos = getPos(e);
+      const width = parseFloat(document.getElementById('penSize').value);
+      const color = state.isEraser ? '#FFFDF8' : state.penColor;
+      state.strokes.push({ color, width, points: [pos] });
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = state.isEraser ? width * 3 : width;
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function moveDraw(e) {
+      if (!state.isDrawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      state.strokes[state.strokes.length - 1].points.push(pos);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      if (!state.isDrawing) return;
+      state.isDrawing = false;
+      ctx.closePath();
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function setPenColor(c, btn) {
+      state.penColor = c;
+      state.isEraser = false;
+      document.getElementById('eraserBtn').classList.remove('bg-[#2C2621]', 'text-white');
+      document.querySelectorAll('.pen-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-[#A83B32]'));
+      btn.classList.add('ring-2', 'ring-offset-1', 'ring-[#A83B32]');
+    }
+
+    function toggleEraser(btn) {
+      state.isEraser = !state.isEraser;
+      btn.classList.toggle('bg-[#2C2621]', state.isEraser);
+      btn.classList.toggle('text-white', state.isEraser);
+    }
+
+    function undoStroke() {
+      if (state.strokes.length === 0) return;
+      state.strokes.pop();
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      state.strokes.forEach(s => {
+        if (!s.points || s.points.length === 0) return;
+        ctx.beginPath();
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width;
+        ctx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) {
+          ctx.lineTo(s.points[i].x, s.points[i].y);
+        }
+        ctx.stroke();
+        ctx.closePath();
+      });
+      if (state.strokes.length === 0) {
+        state.hasDrawn = false;
+        document.getElementById('canvasHint').classList.remove('hidden');
+      }
+    }
+
+    function clearCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      state.strokes = [];
+      state.hasDrawn = false;
+      glyphItems = [];
+      glyphCursor = { col: 0, row: 0 };
+      clearGlyphCanvas();
+      document.getElementById('canvasHint').classList.remove('hidden');
+    }
+
+    // ==================== 田字格逐字手寫自動對齊系統 ====================
+    const glyphCanvas = document.getElementById('glyphCanvas');
+    const gCtx = glyphCanvas.getContext('2d');
+    let autoAlignEnabled = false;
+    let isDrawingGlyph = false;
+    let hasGlyphStroke = false;
+    let autoCommitTimer = null;
+
+    function getGlyphPos(e) {
+      const rect = glyphCanvas.getBoundingClientRect();
+      const scaleX = 192 / rect.width;
+      const scaleY = 192 / rect.height;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - rect.left) * scaleX, y: (cy - rect.top) * scaleY };
+    }
+
+    function startGlyphDraw(e) {
+      e.preventDefault();
+      clearTimeout(autoCommitTimer);
+      isDrawingGlyph = true;
+      hasGlyphStroke = true;
+      const pos = getGlyphPos(e);
+      const baseSize = parseFloat(document.getElementById('penSize').value) || 3.5;
+      gCtx.beginPath();
+      gCtx.strokeStyle = state.penColor;
+      gCtx.lineWidth = Math.max(4, baseSize * 2.1);
+      gCtx.moveTo(pos.x, pos.y);
+    }
+
+    function moveGlyphDraw(e) {
+      if (!isDrawingGlyph) return;
+      e.preventDefault();
+      const pos = getGlyphPos(e);
+      gCtx.lineTo(pos.x, pos.y);
+      gCtx.stroke();
+    }
+
+    function endGlyphDraw() {
+      if (!isDrawingGlyph) return;
+      isDrawingGlyph = false;
+      gCtx.closePath();
+      if (glyphPlacementMode === 'auto') {
+        clearTimeout(autoCommitTimer);
+        autoCommitTimer = setTimeout(() => {
+          commitCurrentGlyph();
+        }, 900);
+      }
+    }
+
+    glyphCanvas.addEventListener('mousedown', startGlyphDraw);
+    glyphCanvas.addEventListener('mousemove', moveGlyphDraw);
+    window.addEventListener('mouseup', endGlyphDraw);
+    glyphCanvas.addEventListener('touchstart', startGlyphDraw, { passive: false });
+    glyphCanvas.addEventListener('touchmove', moveGlyphDraw, { passive: false });
+    window.addEventListener('touchend', endGlyphDraw);
+    let pendingGlyphDataUrl = null;
+
+    function clearGlyphCanvas() {
+      clearTimeout(autoCommitTimer);
+      gCtx.clearRect(0, 0, 192, 192);
+      hasGlyphStroke = false;
+      pendingGlyphDataUrl = null;
+      const hint = document.getElementById('glyphPlaceHint');
+      if (hint) {
+        hint.textContent = glyphPlacementMode === 'auto'
+          ? '寫完停頓約 0.9 秒，或點擊按鈕自動對齊排入信紙 ✨'
+          : '寫完一個字 → 點擊按鈕 → 再點一下上方信紙你想放的位置 ✨';
+      }
+    }
+
+    function commitCurrentGlyph() {
+      clearTimeout(autoCommitTimer);
+      if (!hasGlyphStroke) return;
+      const dataUrl = glyphCanvas.toDataURL('image/png');
+      if (glyphPlacementMode === 'auto') {
+        glyphItems.push({ type: 'char', dataUrl });
+        clearGlyphCanvas();
+        redrawAlignedGlyphs();
+      } else {
+        pendingGlyphDataUrl = dataUrl;
+        setActiveLayer('draw');
+        const hint = document.getElementById('glyphPlaceHint');
+        if (hint) hint.textContent = '👉 請在上方信紙「想放的位置點一下」就會放上去囉！';
+        showToast('請點擊上方信紙「想放的位置」放下這個字 ✨');
+      }
+    }
+
+    function buildCurrentLetterObject() {
+      const isCapsule = state.sendMode === 'future' && Boolean(state.unlockAt);
+      const rec = document.getElementById('inputRecipient').value.trim() || (isCapsule ? '未來的我' : '親愛的你');
+      const snd = document.getElementById('inputSender').value.trim() || (isCapsule ? '現在的我' : '遠方想念你的人');
+      const base = {
+        id: 'letter-' + Date.now(),
+        envColor: state.envColor,
+        flapColor: state.flapColor,
+        liner: state.liner,
+        stampIcon: state.stampIcon,
+        stampText: document.getElementById('inputStampText').value.trim() || '1221',
+        route: document.getElementById('inputRoute').value.trim() || (isCapsule ? '現在 → 未來' : '高雄 → 台北'),
+        distance: document.getElementById('inputDistance').value.trim() || '思念專遞',
+        date: shortDate,
+        recipient: rec,
+        sender: snd,
+        paper: state.paper,
+        fontClass: state.fontClass,
+        inkColor: state.inkColor,
+        waxColor: state.waxColor,
+        emblem: state.emblem,
+        type: state.inputMode,
+        content: (state.inputMode === 'type' || state.inputMode === 'both') ? document.getElementById('letterContent').value.trim() : '',
+        imageData: ((state.inputMode === 'draw' || state.inputMode === 'both') && state.hasDrawn) ? canvas.toDataURL('image/png') : null,
+        attachment: state.attachment,
+        isTimeCapsule: isCapsule,
+        unlockAt: isCapsule ? state.unlockAt : null,
+      };
+      return base;
+    }
+
+    // ==================== Web Crypto API (AES-GCM) 端對端加密 ====================
+    function toggleEncryptionFields() {
+      const checked = document.getElementById('enableEncryption').checked;
+      document.getElementById('encryptionFields').classList.toggle('hidden', !checked);
+    }
+
+    function togglePassVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (btn) btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        if (btn) btn.textContent = '👁️';
+      }
+    }
+
+    function bytesToBase64(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    function base64ToBytes(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    async function deriveAesKey(passphrase, salt) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey(
+        'raw', enc.encode(passphrase), { name: 'PBKDF2' }, false, ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        baseKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptPayload(letterObj, secrets) {
+      const validSecrets = secrets.map(s => s.trim()).filter(Boolean);
+      const dataKey = await crypto.subtle.generateKey(
+        { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']
+      );
+      const rawDataKey = new Uint8Array(await crypto.subtle.exportKey('raw', dataKey));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const encoded = new TextEncoder().encode(JSON.stringify(letterObj));
+      const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, dataKey, encoded);
+
+      const slots = [];
+      for (const secret of validSecrets) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const slotIv = crypto.getRandomValues(new Uint8Array(12));
+        const kek = await deriveAesKey(secret, salt);
+        const wrappedKey = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: slotIv }, kek, rawDataKey);
+        slots.push({
+          salt: bytesToBase64(salt),
+          iv: bytesToBase64(slotIv),
+          wrapped: bytesToBase64(new Uint8Array(wrappedKey)),
+        });
+      }
+
+      return {
+        encrypted: true,
+        v: 2,
+        recipient: letterObj.recipient || '親愛的你',
+        hint: document.getElementById('inputEncryptHint').value.trim(),
+        iv: bytesToBase64(iv),
+        data: bytesToBase64(new Uint8Array(cipherBuf)),
+        slots,
+      };
+    }
+
+    async function decryptPayload(envelope, inputSecret) {
+      const secret = inputSecret.trim();
+      // 支援新版 2 選 1（多組 key slots）
+      if (envelope.v === 2 && Array.isArray(envelope.slots)) {
+        const iv = base64ToBytes(envelope.iv);
+        const data = base64ToBytes(envelope.data);
+        for (const slot of envelope.slots) {
+          try {
+            const salt = base64ToBytes(slot.salt);
+            const slotIv = base64ToBytes(slot.iv);
+            const wrapped = base64ToBytes(slot.wrapped);
+            const kek = await deriveAesKey(secret, salt);
+            const rawKeyBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: slotIv }, kek, wrapped);
+            const dataKey = await crypto.subtle.importKey(
+              'raw', rawKeyBuf, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+            );
+            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, dataKey, data);
+            return JSON.parse(new TextDecoder().decode(plainBuf));
+          } catch (e) {
+            // 此組不符合，繼續嘗試下一組
+          }
+        }
+        throw new Error('密碼與密語皆不相符');
+      }
+
+      // 相容舊版單組密碼加密
+      const salt = base64ToBytes(envelope.salt);
+      const iv = base64ToBytes(envelope.iv);
+      const data = base64ToBytes(envelope.data);
+      const key = await deriveAesKey(secret, salt);
+      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    let pendingEncryptedEnvelope = null;
+
+    async function submitPasswordUnlock() {
+      if (!pendingEncryptedEnvelope) return;
+      const pwd = document.getElementById('pwdGateInput').value;
+      const errEl = document.getElementById('pwdGateError');
+      if (!pwd) {
+        errEl.textContent = '請先輸入通關密語或密碼';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      try {
+        const decrypted = await decryptPayload(pendingEncryptedEnvelope, pwd);
+        errEl.classList.add('hidden');
+        document.getElementById('passwordGateScreen').classList.add('hidden');
+        playChimeSound();
+        showToast('密語正確，正在為你展開信封 ✨');
+        launchOpeningCeremony(decrypted);
+      } catch (e) {
+        errEl.textContent = '密語或密碼不正確，請再確認一次喔';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    // 從「🔐 密語開信」頁面貼上連結或密文解密
+    async function unlockFromManualInput() {
+      const raw = document.getElementById('manualCipherInput').value.trim();
+      const pwd = document.getElementById('manualCipherPass').value;
+      const errEl = document.getElementById('manualUnlockError');
+
+      if (!raw) {
+        errEl.textContent = '請先貼上收到的連結或加密代碼';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        // 支援貼上完整網址或純 #letter= 代碼
+        const encoded = raw.includes('#letter=') ? raw.split('#letter=')[1].trim() : raw;
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+
+        if (decoded && decoded.encrypted) {
+          if (!pwd) {
+            errEl.textContent = '這封信已加密，請輸入通關密語或密碼';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const decrypted = await decryptPayload(decoded, pwd);
+          errEl.classList.add('hidden');
+          playChimeSound();
+          showToast('解密成功 ✨');
+          launchOpeningCeremony(decrypted);
+        } else {
+          errEl.classList.add('hidden');
+          playChimeSound();
+          launchOpeningCeremony(decoded);
+        }
+      } catch (e) {
+        errEl.textContent = '解密失敗：請確認貼上的內容是否完整，以及密語/密碼是否正確';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    // ==================== 傳送飛出特效覆蓋層 ====================
+    function playSendFlyEffect(routeText) {
+      const overlay = document.createElement('div');
+      overlay.className = 'fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#2C2621]/30 backdrop-blur-[2px] pointer-events-none';
+      overlay.innerHTML = `
+        <div class="relative flex flex-col items-center">
+          <div class="envelope-flying w-36 h-24 rounded-xl bg-[#D9C09A] border-2 border-[#FFFDF8] shadow-2xl flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-x-0 top-0 h-1/2 bg-[#CBB086]" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+            <span class="relative z-10 w-8 h-8 rounded-full bg-[#A83B32] text-white flex items-center justify-center text-sm shadow">✉️</span>
+          </div>
+          <p class="flying-overlay-text absolute top-24 left-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-[#FFFDF8] text-[#2C2621] text-xs font-bold shadow-lg border border-[#A83B32]/25">
+            ✈️ 正在飛往「${routeText || '遠方'}」...
+          </p>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+      playChimeSound();
+      setTimeout(() => overlay.remove(), 1100);
+    }
+
+    async function generateShareLink() {
+      const letter = buildCurrentLetterObject();
+      // 若包含大圖（親筆繪圖或上傳照片），提醒改用下載圖片或只編碼文字
+      const slim = { ...letter };
+      let droppedMedia = false;
+      if (slim.imageData || (slim.attachment && slim.attachment.type === 'photo')) {
+        slim.imageData = null;
+        if (slim.attachment && slim.attachment.type === 'photo') slim.attachment = null;
+        droppedMedia = true;
+      }
+
+      const useEncrypt = document.getElementById('enableEncryption').checked;
+      const pass = document.getElementById('inputEncryptPass').value.trim();
+      const phrase = document.getElementById('inputEncryptPhrase').value.trim();
+      const secrets = [pass, phrase].filter(Boolean);
+      if (useEncrypt && secrets.length === 0) {
+        showToast('請至少填寫「密碼」或「密語」其中一項，或取消勾選加密保護 🔐');
+        return;
+      }
+
+      // 觸發信封飛出傳送特效
+      playSendFlyEffect(letter.route);
+
+      try {
+        let payloadToShare = slim;
+        if (useEncrypt) {
+          payloadToShare = await encryptPayload(slim, secrets);
+        }
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payloadToShare))));
+        const url = `${window.location.origin}${window.location.pathname}#letter=${encoded}`;
+        document.getElementById('shareLinkInput').value = url;
+        document.getElementById('shareLinkBox').classList.remove('hidden');
+        if (useEncrypt) {
+          const modeHint = secrets.length === 2 ? '（密碼/密語 2 選 1 皆可開啟）' : '';
+          showToast(droppedMedia ? `已生成加密連結${modeHint}（手繪/照片建議下載圖片私下傳送）` : `已生成 AES-256 加密專屬連結${modeHint} 🔐`);
+        } else {
+          showToast(droppedMedia ? '連結已生成（照片/手繪建議同步下載圖片寄出）' : '專屬拆信連結已生成 ✨');
+        }
+      } catch (e) {
+        showToast('信件內容過長，建議使用「下載精美信件圖片」分享');
+      }
+    }
+
+    function copyCrossBorderMessage() {
+      const url = document.getElementById('shareLinkInput').value;
+      const rec = document.getElementById('inputRecipient').value.trim() || '親愛的你';
+      const useEncrypt = document.getElementById('enableEncryption').checked;
+      const hint = document.getElementById('inputEncryptHint').value.trim();
+      const lines = [
+        `💌 嗨 ${rec}，我為你準備了一封手寫溫度的信！`,
+        `點開這個連結就能拆信：`,
+        url,
+      ];
+      if (useEncrypt) {
+        lines.push(`🔐 這封信已加密保護${hint ? `（提示：${hint}）` : ''}，密碼我另外私訊給你～`);
+      }
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('已複製純文字祝福與連結，可直接貼到微信 / QQ / WhatsApp 📋');
+    }
+
+    function sendViaEmail() {
+      const url = document.getElementById('shareLinkInput').value;
+      const rec = document.getElementById('inputRecipient').value.trim() || '親愛的你';
+      const snd = document.getElementById('inputSender').value.trim() || '遠方想念你的人';
+      const useEncrypt = document.getElementById('enableEncryption').checked;
+      const hint = document.getElementById('inputEncryptHint').value.trim();
+      const subject = `💌 一封來自 ${snd} 的遠距離手寫信`;
+      const lines = [
+        `嗨 ${rec}：`,
+        ``,
+        `我為你準備了一封充滿溫度的虛擬手寫信，點開以下連結就能拆開信封：`,
+        url,
+      ];
+      if (useEncrypt) {
+        lines.push(``);
+        lines.push(`🔐 這封信已啟用加密保護${hint ? `（密語提示：${hint}）` : ''}，通關密語我會另外私訊告訴你！`);
+      }
+      const body = lines.join('\n');
+      window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast('已為你開啟 Email，填入國外親友信箱即可寄出 📧');
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById('shareLinkInput');
+      input.select();
+      document.execCommand('copy');
+      showToast('已複製連結，快傳送給對方吧 💌');
+    }
+
+    function downloadLetterCardPNG() {
+      const letter = buildCurrentLetterObject();
+      const out = document.createElement('canvas');
+      out.width = 960;
+      out.height = 1280;
+      const c = out.getContext('2d');
+
+      // 背景底色
+      c.fillStyle = '#F6F1E7';
+      c.fillRect(0, 0, out.width, out.height);
+
+      // 信紙陰影與本體
+      c.save();
+      c.shadowColor = 'rgba(44, 38, 33, 0.12)';
+      c.shadowBlur = 32;
+      c.shadowOffsetY = 12;
+      c.fillStyle = '#FFFDF8';
+      c.beginPath();
+      c.roundRect(60, 70, out.width - 120, out.height - 140, 24);
+      c.fill();
+      c.restore();
+
+      // 細緻邊框
+      c.strokeStyle = 'rgba(168, 59, 50, 0.22)';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.roundRect(82, 92, out.width - 164, out.height - 184, 16);
+      c.stroke();
+
+      // 頂部標籤與日期
+      c.fillStyle = '#A83B32';
+      c.font = 'bold 20px "Noto Serif TC", serif';
+      c.fillText(letter.distance || '思念專遞', 120, 155);
+
+      c.fillStyle = '#6E7F71';
+      c.font = '18px "Noto Serif TC", serif';
+      c.textAlign = 'right';
+      c.fillText(letter.date || shortDate, out.width - 120, 155);
+      c.textAlign = 'left';
+
+      // 收件人
+      c.fillStyle = '#2C2621';
+      c.font = 'bold 34px "LXGW WenKai TC", "Noto Serif TC", serif';
+      c.fillText(`致：${letter.recipient}`, 120, 235);
+
+      const finishAndSave = () => {
+        // 底部火漆印章
+        c.fillStyle = letter.waxColor || '#A83B32';
+        c.beginPath();
+        c.arc(155, out.height - 160, 34, 0, Math.PI * 2);
+        c.fill();
+        c.font = '28px sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillStyle = '#FFFFFF';
+        c.fillText(letter.emblem || '❤️', 155, out.height - 160);
+
+        // 寄件人署名
+        c.textAlign = 'right';
+        c.textBaseline = 'alphabetic';
+        c.fillStyle = '#2C2621';
+        c.font = 'bold 30px "LXGW WenKai TC", "Noto Serif TC", serif';
+        c.fillText(`— ${letter.sender}`, out.width - 120, out.height - 150);
+
+        // 下載圖片
+        const link = document.createElement('a');
+        link.download = `warmth-mail-${Date.now()}.png`;
+        link.href = out.toDataURL('image/png');
+        link.click();
+        showToast('已下載精美信件圖片 🖼️');
+      };
+
+      const hasText = Boolean(letter.content && letter.content.trim());
+      const hasDraw = Boolean(letter.imageData);
+
+      const drawTextSection = (startY) => {
+        c.fillStyle = letter.inkColor || '#4A3628';
+        c.font = '28px "LXGW WenKai TC", "Noto Serif TC", serif';
+        const maxWidth = out.width - 240;
+        const lineHeight = 52;
+        let y = startY;
+        const paragraphs = (letter.content || '').split('\n');
+        paragraphs.forEach(p => {
+          if (!p) {
+            y += lineHeight * 0.7;
+            return;
+          }
+          let line = '';
+          for (let i = 0; i < p.length; i++) {
+            const testLine = line + p[i];
+            if (c.measureText(testLine).width > maxWidth && line.length > 0) {
+              if (y < out.height - 230) c.fillText(line, 120, y);
+              line = p[i];
+              y += lineHeight;
+            } else {
+              line = testLine;
+            }
+          }
+          if (line && y < out.height - 230) {
+            c.fillText(line, 120, y);
+            y += lineHeight;
+          }
+        });
+        return y;
+      };
+
+      if (hasDraw && hasText) {
+        const endY = Math.min(drawTextSection(300), 660);
+        const img = new Image();
+        img.onload = () => {
+          const drawW = out.width - 240;
+          const drawH = Math.min(out.height - 230 - endY, (img.height / img.width) * drawW);
+          if (drawH > 40) c.drawImage(img, 120, endY + 20, drawW, drawH);
+          finishAndSave();
+        };
+        img.onerror = finishAndSave;
+        img.src = letter.imageData;
+      } else if (hasDraw) {
+        const img = new Image();
+        img.onload = () => {
+          const drawW = out.width - 240;
+          const drawH = Math.min(680, (img.height / img.width) * drawW);
+          c.drawImage(img, 120, 280, drawW, drawH);
+          finishAndSave();
+        };
+        img.onerror = finishAndSave;
+        img.src = letter.imageData;
+      } else {
+        drawTextSection(310);
+        finishAndSave();
+      }
+    }
+
+    function loadMailbox() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.warn('讀取信箱失敗，使用預設範例信件', e);
+      }
+      return [...seedLetters];
+    }
+
+    function saveToMailbox() {
+      const letter = buildCurrentLetterObject();
+      if (!letter.content && !letter.imageData) {
+        showToast('信紙還是空白的哦，先寫幾句話或畫幾筆吧 ✍️');
+        return;
+      }
+      const list = loadMailbox();
+      list.unshift(letter);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn('localStorage 空間不足', e);
+      }
+      document.getElementById('mailboxCount').textContent = list.length;
+      showToast(letter.isTimeCapsule ? '已投入時光膠囊信箱 ⏳' : '已投遞至你的信箱收藏 📮');
+      setTimeout(() => switchAppView('mailbox'), 400);
+    }
+
+    function setMailboxFilter(filter, btn) {
+      state.mailboxFilter = filter;
+      document.querySelectorAll('.mb-filter-btn').forEach(b => {
+        b.className = 'mb-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold text-[#2C2621]/70 hover:text-[#2C2621] transition-all';
+      });
+      btn.className = 'mb-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#2C2621] text-[#FFFDF8] transition-all';
+      renderMailbox();
+    }
+
+    function renderMailbox() {
+      const all = loadMailbox();
+      document.getElementById('mailboxCount').textContent = all.length;
+      const list = all.filter(l => {
+        if (state.mailboxFilter === 'capsule') return l.isTimeCapsule || l.unlockAt;
+        if (state.mailboxFilter === 'normal') return !(l.isTimeCapsule || l.unlockAt);
+        return true;
+      });
+
+      const grid = document.getElementById('mailboxGrid');
+      const now = Date.now();
+      grid.innerHTML = list.map(l => {
+        const isCapsule = Boolean(l.isTimeCapsule || l.unlockAt);
+        const isLocked = isCapsule && l.unlockAt && l.unlockAt > now;
+        const justUnlocked = isCapsule && l.unlockAt && l.unlockAt <= now;
+
+        if (isLocked) {
+          return `
+            <div onclick="openLetterById('${l.id}')" class="cursor-pointer rounded-2xl p-5 relative shadow-md border border-[#C4943A]/45 overflow-hidden h-52 flex flex-col justify-between bg-[#323E54] text-[#FFFDF8]" data-capsule-id="${l.id}">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-full bg-[#C4943A]/25 border border-[#C4943A]/50 text-[#F3D58D] text-[10px] font-bold">⏳ 時光膠囊</span>
+                <span class="text-base">🔒</span>
+              </div>
+              <div class="text-center my-auto">
+                <p class="text-[11px] text-white/65 mb-1">將於 ${formatDisplayDate(l.unlockAt)} 解鎖</p>
+                <p class="font-mono text-sm font-bold text-[#F3D58D] tracking-wide" data-countdown-for="${l.id}">${formatCountdown(l.unlockAt - now)}</p>
+              </div>
+              <div class="flex items-end justify-between border-t border-white/15 pt-2.5">
+                <div>
+                  <p class="font-wenkai text-sm text-white/95">致：${l.recipient}</p>
+                  <p class="text-[10px] text-white/60">來自：${l.sender}</p>
+                </div>
+                <span class="text-[10px] text-white/50">尚未到期</span>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div onclick="openLetterById('${l.id}')" class="group cursor-pointer rounded-2xl p-5 pt-14 relative shadow-md hover:shadow-xl transition-all border ${justUnlocked ? 'border-[#C4943A] capsule-unlocked-glow' : 'border-[#2C2621]/10'} overflow-hidden h-52 flex flex-col justify-between" style="background-color: ${l.envColor || '#D9C09A'};" data-capsule-id="${l.id}">
+            <div class="absolute inset-x-0 top-0 h-24 shadow-sm" style="background-color: ${l.flapColor || '#CBB086'}; clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+            ${justUnlocked ? `<span class="absolute top-2.5 left-2.5 z-20 px-2 py-0.5 rounded-full bg-[#C4943A] text-white text-[10px] font-bold shadow">✨ 時間到了 · 已解鎖</span>` : ''}
+            <div class="absolute top-12 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full flex items-center justify-center text-base text-white shadow-md group-hover:scale-110 transition-transform" style="background-color: ${l.waxColor || '#A83B32'};">${l.emblem || '❤️'}</div>
+            <div class="mt-auto relative z-10 bg-[#FFFDF8]/85 backdrop-blur-[2px] rounded-xl px-3.5 py-2 flex items-end justify-between">
+              <div>
+                <p class="font-wenkai text-base text-[#2C2621] font-medium">致：${l.recipient}</p>
+                <p class="text-[11px] text-[#6E7F71]">來自：${l.sender}</p>
+              </div>
+              <span class="text-[10px] text-[#6E7F71]">${l.date}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 拆信儀式 (Opening Mode) ====================
+    function openLetterById(id) {
+      const letter = loadMailbox().find(x => x.id === id);
+      if (!letter) return;
+      if ((letter.isTimeCapsule || letter.unlockAt) && letter.unlockAt && letter.unlockAt > Date.now()) {
+        showToast(`這封時光膠囊尚未到期，請等待至 ${formatDisplayDateTime(letter.unlockAt)} ⏳`);
+        return;
+      }
+      launchOpeningCeremony(letter);
+    }
+
+    function launchOpeningCeremony(letter) {
+      state.currentOpenedLetter = letter;
+      const isLocked = (letter.isTimeCapsule || letter.unlockAt) && letter.unlockAt && letter.unlockAt > Date.now();
+      const lockedScreen = document.getElementById('lockedShareScreen');
+      const stageWrap = document.getElementById('openingStageWrap');
+
+      if (isLocked) {
+        stageWrap.classList.add('hidden');
+        document.getElementById('openedLetterCard').classList.add('hidden');
+        document.getElementById('openTitle').textContent = '靜待時光為你揭曉';
+        document.getElementById('lockedShareRecipient').textContent = letter.recipient || '未來的我';
+        document.getElementById('lockedShareUnlockDate').textContent = formatDisplayDateTime(letter.unlockAt);
+        document.getElementById('lockedShareCountdown').textContent = formatCountdown(letter.unlockAt - Date.now());
+        lockedScreen.classList.remove('hidden');
+        switchAppView('opening');
+        return;
+      }
+
+      lockedScreen.classList.add('hidden');
+      stageWrap.classList.remove('hidden');
+      document.getElementById('openingEnvelope').style.backgroundColor = letter.envColor || '#D9C09A';
+      document.getElementById('openFlap').style.backgroundColor = letter.flapColor || '#CBB086';
+      document.getElementById('openLiner').className = `absolute inset-x-3 top-0 h-[56%] ${letter.liner || 'liner-stripes'}`;
+      document.getElementById('openStampIcon').textContent = letter.stampIcon || '🗼';
+      document.getElementById('openStampText').textContent = letter.stampText || '1221';
+      document.getElementById('openRoute').textContent = letter.route || '';
+      document.getElementById('openDateStamp').textContent = letter.date || '';
+      document.getElementById('openDistance').textContent = letter.distance || '思念專遞';
+      document.getElementById('openRecipient').textContent = letter.recipient || '你';
+      document.getElementById('openSender').textContent = letter.sender || '遠方的我';
+      document.getElementById('openWaxBtn').style.backgroundColor = letter.waxColor || '#A83B32';
+      document.getElementById('openWaxBtn').classList.remove('wax-seal-cracking');
+      document.getElementById('openWaxEmblem').textContent = letter.emblem || '❤️';
+
+      document.getElementById('openingStageWrap').classList.remove('envelope-is-open');
+      document.getElementById('openedLetterCard').classList.add('hidden');
+      document.getElementById('openTitle').textContent = '輕觸火漆印章，拆開這份思念';
+      switchAppView('opening');
+    }
+
+    function performOpenCeremony() {
+      const letter = state.currentOpenedLetter;
+      if (!letter) return;
+      document.getElementById('openWaxBtn').classList.add('wax-seal-cracking');
+      playStampSound();
+      setTimeout(() => {
+        document.getElementById('openingStageWrap').classList.add('envelope-is-open');
+        playPaperSound();
+      }, 320);
+
+      setTimeout(() => {
+        document.getElementById('openTitle').textContent = '這份心意已經抵達你手中';
+        document.getElementById('openedPaper').className = `paper-${letter.paper || 'lined'} rounded-2xl p-7 sm:p-10 border border-[#2C2621]/10 shadow-xl`;
+        document.getElementById('openedDistanceBadge').textContent = letter.distance || '思念專遞';
+        document.getElementById('openedDate').textContent = letter.date || '';
+        document.getElementById('openedRecipient').textContent = letter.recipient || '你';
+        document.getElementById('openedSender').textContent = letter.sender || '';
+        document.getElementById('openedWaxBadge').textContent = letter.emblem || '❤️';
+        document.getElementById('openedWaxBadge').style.backgroundColor = letter.waxColor || '#A83B32';
+
+        const body = document.getElementById('openedBody');
+        body.className = `min-h-[160px] whitespace-pre-wrap leading-[2] text-lg ${letter.fontClass || 'font-wenkai'}`;
+        body.style.color = letter.inkColor || '#2C2621';
+        let bodyHtml = '';
+        if (letter.content) {
+          const escaped = letter.content
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+          bodyHtml += `<div>${escaped}</div>`;
+        }
+        if (letter.imageData) {
+          bodyHtml += `<img src="${letter.imageData}" class="w-full rounded-xl ${letter.content ? 'mt-5 pt-4 border-t border-dashed border-[#2C2621]/15' : ''}" />`;
+        }
+        body.innerHTML = bodyHtml;
+
+        const attWrap = document.getElementById('openedAttachmentWrap');
+        if (letter.attachment) {
+          attWrap.classList.remove('hidden');
+          attWrap.innerHTML = letter.attachment.type === 'photo'
+            ? `<div class="polaroid-card max-w-[220px] text-center"><img src="${letter.attachment.data}" class="w-full h-40 object-cover rounded-sm mb-2" /><p class="font-wenkai text-xs">${letter.attachment.caption || ''}</p></div>`
+            : `<div class="bg-[#F9F2DF] px-5 py-3 rounded-xl border border-dashed border-[#A83B32]/40 font-wenkai text-sm text-[#2C2621] shadow-sm">${letter.attachment.caption}</div>`;
+        } else {
+          attWrap.classList.add('hidden');
+        }
+
+        document.getElementById('openedLetterCard').classList.remove('hidden');
+      }, 900);
+    }
+
+    function replyToOpenedLetter() {
+      const l = state.currentOpenedLetter;
+      if (!l) return;
+      document.getElementById('inputRecipient').value = l.sender || '';
+      document.getElementById('inputSender').value = l.recipient || '';
+      syncEnvelopePreview();
+      switchAppView('studio');
+      goToStep(2);
+      showToast(`準備回信給 ${l.sender || '對方'} ✍️`);
+    }
+
+    // ==================== Toast & 啟動偵測分享連結 ====================
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function startCapsuleTicker() {
+      setInterval(() => {
+        const now = Date.now();
+        const list = loadMailbox();
+
+        list.forEach(l => {
+          if (!(l.isTimeCapsule || l.unlockAt) || !l.unlockAt) return;
+          const remaining = l.unlockAt - now;
+          const cdEl = document.querySelector(`[data-countdown-for="${l.id}"]`);
+          if (remaining > 0) {
+            if (cdEl) cdEl.textContent = formatCountdown(remaining);
+          } else {
+            // 剛好到期：自動重新渲染並發出提示
+            if (cdEl && !state.unlockedNotifiedIds.has(l.id)) {
+              state.unlockedNotifiedIds.add(l.id);
+              playChimeSound();
+              renderMailbox();
+              showCapsuleUnlockedAlert(l);
+            }
+          }
+        });
+
+        // 若正在檢視未到期的分享連結畫面，同步倒數並到期自動解鎖
+        const cur = state.currentOpenedLetter;
+        if (cur && (cur.isTimeCapsule || cur.unlockAt) && cur.unlockAt && !document.getElementById('lockedShareScreen').classList.contains('hidden')) {
+          const rem = cur.unlockAt - now;
+          if (rem > 0) {
+            document.getElementById('lockedShareCountdown').textContent = formatCountdown(rem);
+          } else {
+            playChimeSound();
+            showToast('時光膠囊已到期解鎖 ✨');
+            launchOpeningCeremony(cur);
+          }
+        }
+      }, 1000);
+    }
+
+    function showCapsuleUnlockedAlert(letter) {
+      const banner = document.getElementById('capsuleAlertBanner');
+      document.getElementById('capsuleAlertText').textContent = `致「${letter.recipient || '未來的我'}」的信已自動顯現！`;
+      document.getElementById('capsuleAlertOpenBtn').onclick = () => {
+        banner.classList.add('hidden');
+        launchOpeningCeremony(letter);
+      };
+      banner.classList.remove('hidden');
+    }
+
+    function handleHashLetterLink() {
+      if (window.location.hash && window.location.hash.startsWith('#letter=')) {
+        try {
+          const encoded = window.location.hash.replace('#letter=', '');
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+          if (decoded && decoded.encrypted) {
+            pendingEncryptedEnvelope = decoded;
+            document.getElementById('openingStageWrap').classList.add('hidden');
+            document.getElementById('lockedShareScreen').classList.add('hidden');
+            document.getElementById('openedLetterCard').classList.add('hidden');
+            document.getElementById('openTitle').textContent = '請輸入密碼或密語';
+            document.getElementById('pwdGateRecipient').textContent = decoded.recipient || '親愛的你';
+            if (decoded.hint) {
+              document.getElementById('pwdGateHint').textContent = decoded.hint;
+              document.getElementById('pwdGateHintWrap').classList.remove('hidden');
+            } else {
+              document.getElementById('pwdGateHintWrap').classList.add('hidden');
+            }
+            document.getElementById('pwdGateError').classList.add('hidden');
+            document.getElementById('passwordGateScreen').classList.remove('hidden');
+            switchAppView('opening');
+            setTimeout(() => {
+              const pwdInput = document.getElementById('pwdGateInput');
+              if (pwdInput) {
+                pwdInput.value = '';
+                pwdInput.focus();
+              }
+            }, 120);
+          } else {
+            launchOpeningCeremony(decoded);
+          }
+        } catch (e) {
+          console.warn('無法解析分享連結', e);
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashLetterLink);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('mailboxCount').textContent = loadMailbox().length;
+      startCapsuleTicker();
+      handleHashLetterLink();
+    });
+  </script>
+</body>
+</html>

@@ -1657,10 +1657,27 @@
 
     function startDraw(e) {
       e.preventDefault();
+      const pos = getPos(e);
+
+      // 如果正在「手動定位」等待放字狀態：直接把田字格寫好的字蓋在點擊位置
+      if (glyphPlacementMode === 'manual' && pendingGlyphDataUrl) {
+        state.hasDrawn = true;
+        document.getElementById('canvasHint').classList.add('hidden');
+        glyphItems.push({
+          type: 'char',
+          dataUrl: pendingGlyphDataUrl,
+          x: pos.x,
+          y: pos.y,
+        });
+        clearGlyphCanvas();
+        redrawAlignedGlyphs();
+        showToast('已放到指定位置囉 ✨');
+        return;
+      }
+
       state.isDrawing = true;
       state.hasDrawn = true;
       document.getElementById('canvasHint').classList.add('hidden');
-      const pos = getPos(e);
       const width = parseFloat(document.getElementById('penSize').value);
       const color = state.isEraser ? '#FFFDF8' : state.penColor;
       state.strokes.push({ color, width, points: [pos] });
@@ -1828,35 +1845,82 @@
       }
     }
 
-    function buildCurrentLetterObject() {
-      const isCapsule = state.sendMode === 'future' && Boolean(state.unlockAt);
-      const rec = document.getElementById('inputRecipient').value.trim() || (isCapsule ? '未來的我' : '親愛的你');
-      const snd = document.getElementById('inputSender').value.trim() || (isCapsule ? '現在的我' : '遠方想念你的人');
-      const base = {
-        id: 'letter-' + Date.now(),
-        envColor: state.envColor,
-        flapColor: state.flapColor,
-        liner: state.liner,
-        stampIcon: state.stampIcon,
-        stampText: document.getElementById('inputStampText').value.trim() || '1221',
-        route: document.getElementById('inputRoute').value.trim() || (isCapsule ? '現在 → 未來' : '高雄 → 台北'),
-        distance: document.getElementById('inputDistance').value.trim() || '思念專遞',
-        date: shortDate,
-        recipient: rec,
-        sender: snd,
-        paper: state.paper,
-        fontClass: state.fontClass,
-        inkColor: state.inkColor,
-        waxColor: state.waxColor,
-        emblem: state.emblem,
-        type: state.inputMode,
-        content: (state.inputMode === 'type' || state.inputMode === 'both') ? document.getElementById('letterContent').value.trim() : '',
-        imageData: ((state.inputMode === 'draw' || state.inputMode === 'both') && state.hasDrawn) ? canvas.toDataURL('image/png') : null,
-        attachment: state.attachment,
-        isTimeCapsule: isCapsule,
-        unlockAt: isCapsule ? state.unlockAt : null,
-      };
-      return base;
+    // 依序繪製所有田字格手寫字（支援自動對齊 + 手動任意定位）
+    function redrawAlignedGlyphs() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return;
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      // 先重繪自由手寫筆跡
+      state.strokes.forEach(s => {
+        if (!s.points || s.points.length === 0) return;
+        ctx.beginPath();
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width;
+        ctx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) {
+          ctx.lineTo(s.points[i].x, s.points[i].y);
+        }
+        ctx.stroke();
+        ctx.closePath();
+      });
+
+      const cellSize = 42;
+      const gapX = 4;
+      const gapY = 12;
+      const padX = 12;
+      const padY = 16;
+      const maxCols = Math.max(1, Math.floor((rect.width - padX * 2) / (cellSize + gapX)));
+      let col = 0;
+      let row = 0;
+
+      glyphItems.forEach(item => {
+        if (item.type === 'newline') {
+          col = 0;
+          row++;
+          return;
+        }
+        if (item.type === 'space') {
+          col++;
+          if (col >= maxCols) { col = 0; row++; }
+          return;
+        }
+        if (item.type === 'char' && item.dataUrl) {
+          const isManualPos = typeof item.x === 'number' && typeof item.y === 'number';
+          const drawX = isManualPos ? item.x - cellSize / 2 : padX + col * (cellSize + gapX);
+          const drawY = isManualPos ? item.y - cellSize / 2 : padY + row * (cellSize + gapY);
+
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, drawX, drawY, cellSize, cellSize);
+          };
+          img.src = item.dataUrl;
+
+          if (!isManualPos) {
+            col++;
+            if (col >= maxCols) { col = 0; row++; }
+          }
+        }
+      });
+
+      glyphCursor = { col, row };
+      state.hasDrawn = state.strokes.length > 0 || glyphItems.length > 0;
+    }
+
+    function insertGlyphSpace() {
+      glyphItems.push({ type: 'space' });
+      redrawAlignedGlyphs();
+    }
+
+    function insertGlyphNewline() {
+      glyphItems.push({ type: 'newline' });
+      redrawAlignedGlyphs();
+    }
+
+    function backspaceGlyph() {
+      if (glyphItems.length === 0) return;
+      glyphItems.pop();
+      redrawAlignedGlyphs();
     }
 
     // ==================== Web Crypto API (AES-GCM) 端對端加密 ====================
